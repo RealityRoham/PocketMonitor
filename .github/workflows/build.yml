@@ -31,8 +31,10 @@ jobs:
           git archive --format=zip -o build/PocketMonitor-Source.zip HEAD
           git archive --format=zip -o build/PocketMonitorAgent-Source.zip HEAD agent scripts/agent.php LICENSE
           git archive --format=zip -o build/PocketMonitor-Website.zip HEAD:website
+          git archive --format=zip -o build/PocketMonitor-QA.zip HEAD docs tests website/assets ARCHITECTURE.md SECURITY.md CHANGELOG.md
+          python3 scripts/manifest.py
           cd build
-          sha256sum PocketMonitor* sbom.json > SHA256SUMS.txt
+          sha256sum PocketMonitor* sbom.json manifest.json > SHA256SUMS.txt
       - run: bash tests/pmmp-ci.sh
       - uses: actions/upload-artifact@v4
         with:
@@ -41,6 +43,7 @@ jobs:
             build/PocketMonitor*
             build/SHA256SUMS.txt
             build/sbom.json
+            build/manifest.json
   windows:
     needs: verify
     runs-on: windows-latest
