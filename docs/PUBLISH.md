@@ -1,4 +1,12 @@
-# Publish from a fresh checkout
+# Release procedure
+
+[Repository](https://github.com/RealityRoham/PocketMonitor) · [Pages](https://realityroham.github.io/PocketMonitor/) · [Build runs](https://github.com/RealityRoham/PocketMonitor/actions/workflows/build.yml)
+
+The upstream repository already exists. Use a reviewed checkout of main. Check the version and changelog, run tests and review the Windows job. Push a matching annotated prerelease tag only once. The workflow rebuilds, runs the checks and publishes the packages, evidence, dependency inventory, checksums and manifest. A failed check blocks publication. The packages are unsigned.
+
+## Historical bootstrap procedure
+
+The following procedure was for a new repository only. Do not run it against the existing upstream.
 
 The source download contains a separate Git bundle in its outer ZIP for an exact checkout. Extract the ZIP, then use a clean directory with Git, Bash and GitHub CLI.
 

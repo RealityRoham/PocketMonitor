@@ -5,8 +5,10 @@
 - [12 unit tests passed](evidence/alpha2-unit.txt), including duplicate archive entries, simulated interruption and recovery.
 - [External PocketMine process](evidence/alpha2-offline.txt) without the plugin blocked start, backup, restore and installation. After exit, backup and selective restore passed. [Pinned CI script output](evidence/alpha2-ci.txt).
 - [Persian Electron interface](evidence/alpha2-interface.txt) recovered deleted text and restored a single file while keeping the neighboring edit. Test harness used a temporary directory and accepted native confirmation prompts. [Capture](../website/assets/selective.webp).
-- Extracted NSIS payload matched all 790 staged files and portable ZIP. Windows runtime checks are pending. A workflow now runs the Windows smoke test before prerelease.
+- Extracted NSIS payload matched all 790 staged files and portable ZIP. [Windows runner 163397546908](https://github.com/RealityRoham/PocketMonitor/actions/runs/52788746773/job/163397546908) passed portable launch, installation into a Persian path with spaces, installed launch, repair, Agent comparison and removal with profile retention on commit 346958a. The Windows job exercised the CI-built packages. Local binaries were verified separately by extraction. Manual Windows 10/11 coverage is pending.
 - Two idle trials are documented in [the benchmark report](BENCHMARK_REPORT.md). No extended soak or player-load test.
+
+- [Public repository](https://github.com/RealityRoham/PocketMonitor) and [Pages](https://realityroham.github.io/PocketMonitor/) verified. The historical matrix below records the previous build.
 
 ## Historical baseline · 0.1.0-alpha.1
 

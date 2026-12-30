@@ -23,9 +23,10 @@ const strings = {
   thirdp:
     "وضعیت Online و مقدار TPS را بررسی کن. برای ثبت زمان اجرای پلاگین‌ها، مجوز کنترل را از تنظیمات فعال کن و یک نمونه‌گیری ۳۰ ثانیه‌ای شروع کن.",
   availability:
-    "بستهٔ ویندوز امضای دیجیتال ندارد و هنوز روی ویندوز آزمایش نشده است. نسخهٔ پایدار تأییدشده برای دانلود در دسترس نیست.",
+    "تست خودکار نصب، اجرا، تعمیر و حذف در ویندوز موفق بود. نسخهٔ آلفا امضای دیجیتال ندارد. ابتدا روی کپی آزمایشی سرور اجرا کن.",
   agent: "پلاگین و سورس",
   source: "سورس دسکتاپ",
+  releases: "نسخه‌های گیت‌هاب",
   changes: "تغییرات نسخه",
   changelog:
     "آلفا ۲ بازیابی انتخابی، بازگرداندن فایل متنی حذف‌شده و بررسی قفل سرور را اضافه می‌کند. نسخهٔ پلاگین تغییری نکرده است.",
@@ -96,8 +97,8 @@ const faq = [
   [
     "Which versions have been tested?",
     "چه نسخه‌هایی آزمایش شده‌اند؟",
-    "The Agent ran with PocketMine-MP 5.44.3 and PHP 8.2.30 on Linux. We tested the desktop interface in Electron on Linux. Windows 10/11 x64 testing is pending.",
-    "پلاگین روی پاکت‌ماین ۵٫۴۴٫۳ و PHP ۸٫۲٫۳۰ در لینوکس اجرا شد. رابط دسکتاپ در Electron روی لینوکس بررسی شد. آزمون ویندوز ۱۰ و ۱۱ باقی مانده است.",
+    "The Agent ran with PocketMine-MP 5.44.3 and PHP 8.2.30 on Linux. The Windows package passed a GitHub Actions smoke test. Windows 10/11 x64 testing is pending.",
+    "پلاگین روی پاکت‌ماین ۵٫۴۴٫۳ و PHP ۸٫۲٫۳۰ در لینوکس اجرا شد. آزمون اولیهٔ بستهٔ ویندوز در GitHub Actions موفق بود. آزمون ویندوز ۱۰ و ۱۱ باقی مانده است.",
   ],
   [
     "How is MSPT calculated?",
