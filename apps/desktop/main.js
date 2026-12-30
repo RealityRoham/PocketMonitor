@@ -77,6 +77,7 @@ async function route(op, id, a) {
     assert(
       ![...profiles.values()].some((c) => c.root === root) &&
         root !== path.parse(root).root &&
+        home !== root &&
         !home.startsWith(root + path.sep) &&
         !root.startsWith(home + path.sep),
     );
@@ -157,6 +158,7 @@ async function route(op, id, a) {
     [
       "install",
       "delete",
+      "recover",
       "permission",
       "start",
       "stop",
@@ -173,6 +175,10 @@ async function route(op, id, a) {
   ) {
     const msg =
       {
+        recover:
+          op === "recover"
+            ? (await c.run("trash")).find((e) => e.file === a.id)?.name
+            : "",
         start: c.p.script,
         backup: "Confirm server is offline / توقف سرور را تأیید کنید",
         restore:
@@ -185,7 +191,13 @@ async function route(op, id, a) {
     assert(
       await confirm(
         c.p.name + " · " + op,
-        c.root + "\n" + msg + " " + (a.to || a.id || ""),
+        c.root +
+          "\n" +
+          msg +
+          " " +
+          (a.to || a.id || "") +
+          " " +
+          (a.selection || ""),
       ),
       "Cancelled / لغو شد",
     );

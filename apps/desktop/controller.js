@@ -4,7 +4,7 @@ const fs = require("node:fs"),
   cp = require("node:child_process"),
   { Worker } = require("node:worker_threads");
 const { DatabaseSync } = require("node:sqlite");
-const { safe, assert, files, atomic, hash } = require("./files");
+const { safe, assert, files, atomic, hash, stopped } = require("./files");
 const { sample, dir } = require("./bridge");
 const semver = require("semver");
 const version = require("./package.json").version;
@@ -286,6 +286,11 @@ class Controller {
             .reverse()
         : [],
       busy: !!this.worker,
+      pending: fs.existsSync(path.join(this.data, "restore-pending.json"))
+        ? JSON.parse(
+            fs.readFileSync(path.join(this.data, "restore-pending.json")),
+          )
+        : null,
     };
   }
   start() {
@@ -296,6 +301,7 @@ class Controller {
         !this.state &&
         !this.worker,
     );
+    stopped(this.root);
     const script = this.p.script;
     const win = process.platform === "win32";
     assert(
@@ -367,6 +373,8 @@ class Controller {
       "copy",
       "move",
       "delete",
+      "recover",
+      "trash",
       "mkdir",
       "new",
       "versions",
@@ -412,7 +420,10 @@ class Controller {
     );
     assert(!this.worker, "Backup busy / پشتیبان‌گیری در جریان است");
     if (["backup", "preview", "restore"].includes(op)) {
-      assert(!this.child && !this.state, "Stop server / سرور را متوقف کنید");
+      if (op !== "preview") {
+        assert(!this.child && !this.state, "Stop server / سرور را متوقف کنید");
+        stopped(this.root);
+      }
       return new Promise((resolve, reject) => {
         const w = (this.worker = new Worker(path.join(__dirname, "worker.js"), {
           workerData: {
@@ -420,17 +431,31 @@ class Controller {
             data: this.data,
             id: args.id,
             scope: args.scope,
+            level: args.level,
+            selection: args.selection,
             op,
           },
         }));
-        w.once("message", resolve);
-        w.once("error", reject);
-        w.once("exit", () => {
+        let answer, problem;
+        w.once("message", (value) => {
+          answer = value;
+        });
+        w.once("error", (error) => {
+          problem = error;
+        });
+        w.once("exit", (code) => {
           this.worker = null;
+          if (problem || code || answer === undefined)
+            reject(
+              problem ||
+                Error("Backup worker interrupted / عملیات پشتیبان متوقف شد"),
+            );
+          else resolve(answer);
         });
       });
     }
     if (op === "start") {
+      stopped(this.root);
       if (fs.existsSync(safe(this.root, dir + "pair.key", true))) {
         let active = false;
         try {
@@ -448,6 +473,7 @@ class Controller {
       return this.command("stop");
     }
     if (op === "install") {
+      stopped(this.root);
       assert(!this.child && !this.state);
       if (!fs.existsSync(safe(this.root, "plugins")))
         fs.mkdirSync(safe(this.root, "plugins"));

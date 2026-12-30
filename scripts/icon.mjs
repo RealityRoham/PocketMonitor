@@ -17,8 +17,8 @@ for (const group of Resource.IconGroupEntry.fromEntries(res.entries))
     icons,
   );
 for (const v of Resource.VersionInfo.fromEntries(res.entries)) {
-  v.setFileVersion(0, 1, 0, 1, 1033);
-  v.setProductVersion(0, 1, 0, 1, 1033);
+  v.setFileVersion(0, 1, 0, 2, 1033);
+  v.setProductVersion(0, 1, 0, 2, 1033);
   v.setStringValues(
     { lang: 1033, codepage: 1200 },
     {
@@ -27,7 +27,7 @@ for (const v of Resource.VersionInfo.fromEntries(res.entries)) {
       OriginalFilename: "PocketMonitor.exe",
       CompanyName: "PocketMonitor Contributors",
       InternalName: "PocketMonitor",
-      ProductVersion: "0.1.0-alpha.1",
+      ProductVersion: "0.1.0-alpha.2",
     },
   );
   v.outputToResourceEntries(res.entries);

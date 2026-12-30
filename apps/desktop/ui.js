@@ -19,6 +19,8 @@ let fa = localStorage.lang === "fa",
   filter = "",
   history = [],
   pos = 0,
+  backupScope = "",
+  level = 4,
   seq = 0;
 const t = (en, ir) => (fa ? ir : en),
   na = () => t("Unavailable", "در دسترس نیست"),
@@ -91,10 +93,10 @@ const table = (cols, rows, actions) =>
   "</tr></thead><tbody>" +
   rows
     .map(
-      (r) =>
+      (r, index) =>
         "<tr>" +
         r.map((x) => "<td>" + esc(x) + "</td>").join("") +
-        (actions ? "<td>" + actions(r) + "</td>" : "") +
+        (actions ? "<td>" + actions(r, index) + "</td>" : "") +
         "</tr>",
     )
     .join("") +
@@ -111,7 +113,15 @@ function toast(x) {
   toastTimer = setTimeout(() => ($("output").hidden = true), 5000);
 }
 async function call(op, a = {}) {
+  const origin = id;
   const r = await pm.call(op, id, a);
+  if (origin !== id && op !== "state")
+    throw Error(
+      t(
+        "Server changed. Refresh the view.",
+        "سرور تغییر کرد. صفحه را تازه کنید.",
+      ),
+    );
   if (r.error) throw Error(r.error);
   return r.value;
 }
@@ -166,7 +176,7 @@ function shell() {
         btn("page", x, icons[i], page === i ? "active" : "", i),
     )
     .join("");
-  $("footer").innerHTML = ico("monitor") + " PocketMonitor · α 0.1.0";
+  $("footer").innerHTML = ico("monitor") + " PocketMonitor · α 0.1.0 · 2";
   $("#bar").innerHTML =
     btn("collapse", "", "menu", "flat") +
     '<select aria-label="Server" id="profile">' +
@@ -555,7 +565,7 @@ function settings() {
         ),
     ) +
     box(
-      "<h2>GitHub · 0.1.0-alpha.1</h2>" +
+      "<h2>GitHub · 0.1.0-alpha.2</h2>" +
         row(
           '<select id="channel">' +
             options(
@@ -701,6 +711,24 @@ function render() {
         ),
     );
   if (s && [2, 5, 6, 7].includes(page)) content += listing();
+  if (page === 8 && current.pending)
+    content += box(
+      "<h2>" +
+        t("Restore interrupted", "بازیابی ناتمام") +
+        "</h2><p>" +
+        t(
+          "Review the snapshot taken before the interruption.",
+          "نسخهٔ پیش از بازیابی را بررسی کنید.",
+        ) +
+        "</p>" +
+        btn(
+          "preview",
+          date(parseInt(current.pending.before)),
+          "database",
+          "",
+          current.pending.before,
+        ),
+    );
   if (page === 8)
     content += box(
       "<p>" +
@@ -718,7 +746,17 @@ function render() {
                 ["plugins", "Plugins"],
                 ["config", "Config"],
               ],
-              "",
+              backupScope,
+            ) +
+            "</select>" +
+            '<select id="level" aria-label="Compression">' +
+            options(
+              [
+                [1, t("Fast compression", "فشرده‌سازی سریع")],
+                [4, t("Balanced", "متعادل")],
+                [9, t("High compression", "فشرده‌سازی بیشتر")],
+              ],
+              level,
             ) +
             "</select>" +
             btn(
@@ -727,7 +765,7 @@ function render() {
               "database",
               "primary",
               "",
-              !p.admin || current.busy,
+              !p.admin || current.busy || !!current.pid || !!s,
             ),
         ) +
         current.backups
@@ -781,14 +819,18 @@ function logs() {
   if (follow) el.scrollTop = el.scrollHeight;
 }
 async function tree() {
-  const f = folder,
+  const owner = id,
+    f = folder,
     items = await call("list", { name: f });
-  if (!$(".tree") || f !== folder) return;
+  if (!$(".tree") || f !== folder || owner !== id) return;
   $(".tree").innerHTML =
     row(
-      btn("new", "", "file-text") +
-        btn("mkdir", "", "folder") +
-        btn("git", "Git", "git-branch"),
+      current.p.admin
+        ? btn("new", "", "file-text") +
+            btn("mkdir", "", "folder") +
+            btn("git", "Git", "git-branch") +
+            btn("trash", t("Deleted files", "فایل‌های حذف‌شده"), "trash-2")
+        : t("Read only", "فقط خواندنی"),
     ) +
     "<small>/" +
     esc(f) +
@@ -964,6 +1006,31 @@ async function act(a, v) {
   } else if (a === "open" || a === "selectTab") {
     tab = tabs.find((x) => x.name === v);
     return tab ? edit() : openFile(await call("open", { name: v }));
+  } else if (a === "trash") {
+    const list = await call("trash");
+    return modal(
+      "<h2>" +
+        t("Deleted and moved files", "فایل‌های حذف‌شده و منتقل‌شده") +
+        "</h2>" +
+        table(
+          [t("Path", "مسیر"), t("Time", "زمان"), ""],
+          list.map((e) => [e.name, date(e.time)]),
+          (r, index) =>
+            btn(
+              "recover",
+              t("Recover", "بازیابی"),
+              "database",
+              "",
+              list[index].file,
+            ),
+        ),
+    );
+  } else if (a === "recover") {
+    const record = await call(a, { id: v });
+    $("dialog").close();
+    folder = record.name.split("/").slice(0, -1).join("/");
+    await tree();
+    return openFile(record);
   } else if (a === "closeTab" || a === "delete") {
     if (!tab || (tab.draft != null && !discard())) return;
     if (a === "delete")
@@ -971,7 +1038,7 @@ async function act(a, v) {
     tabs = tabs.filter((x) => x !== tab);
     tab = tabs.at(-1);
   } else if (a === "save") {
-    if (tab.draft == null) return;
+    if (!tab || tab.draft == null) return;
     openFile(
       await call("save", { name: tab.name, text: tab.draft, base: tab.hash }),
     );
@@ -1022,7 +1089,7 @@ async function act(a, v) {
     );
   else if (a === "destination") {
     const dest = txt();
-    if (v === "move" && tab.draft != null)
+    if (["move", "copy"].includes(v) && tab.draft != null)
       throw Error("Save first / ابتدا ذخیره کنید");
     const result = await call(v, {
       name: ["new", "mkdir"].includes(v) ? dest : tab.name,
@@ -1043,7 +1110,8 @@ async function act(a, v) {
   else if (a === "send" || a === "cmd") {
     const line = v || $("#line").value;
     await call("command", { line });
-    history.push(line);
+    if (!/(?:login|password|token|secret|register|authorization)\b/i.test(line))
+      history.push(line);
     pos = history.length;
     $("dialog").close();
     if ($("#line")) $("#line").value = "";
@@ -1069,18 +1137,51 @@ async function act(a, v) {
   } else if (a === "preview") {
     const entries = await call(a, { id: v });
     return modal(
-      "<pre>" +
+      "<h2>" +
+        t("Verified snapshot", "نسخهٔ بررسی‌شده") +
+        "</h2><p>" +
+        t(
+          "Select a file, folder or all entries. Stop the server before restoring.",
+          "یک فایل، پوشه یا همهٔ موارد را انتخاب کنید. پیش از بازیابی سرور را خاموش کنید.",
+        ) +
+        "</p>" +
+        "<label>" +
+        t("Restore scope", "دامنهٔ بازیابی") +
+        ' <select dir="ltr" id="selection">' +
+        options(
+          [
+            ["", t("Entire snapshot", "تمام نسخه")],
+            ...entries.map((f) => [f, f]),
+          ],
+          "",
+        ) +
+        "</select></label>" +
+        "<pre>" +
         esc(entries.join("\n")) +
         "</pre>" +
-        btn("restore", t("Restore", "بازیابی"), "database", "", v),
+        btn(
+          "restore",
+          t("Restore", "بازیابی"),
+          "database",
+          "",
+          v,
+          !!s || !!current.pid || !current.p.admin,
+        ),
     );
   } else if (a === "restore") {
-    await call(a, { id: v });
+    if (!discard()) return;
+    const before = await call(a, { id: v, selection: $("#selection").value });
+    tabs = [];
+    tab = null;
+    folder = "";
     $("dialog").close();
-    toast("OK");
+    toast(
+      t("Previous state saved at ", "نسخهٔ قبلی ذخیره شد در ") +
+        date(parseInt(before)),
+    );
   } else if (a === "backup") {
     toast(t("Verifying…", "در حال بررسی…"));
-    await call(a, { scope: $("#scope").value });
+    await call(a, { scope: $("#scope").value, level: +$("#level").value });
     toast("OK");
   } else if (a === "prefs") {
     await call("settings", {
@@ -1147,6 +1248,12 @@ document.onchange = (e) => {
         history = [];
       }
       break;
+    case "level":
+      level = +v;
+      return;
+    case "scope":
+      backupScope = v;
+      return;
     case "metric":
       metric = v;
       break;
