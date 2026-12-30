@@ -1,0 +1,4 @@
+# PocketMonitor 0.1.0-alpha.1
+Windows x64 desktop → isolated Electron preload → validated IPC → one controller per canonical root. Electron allows an offline bilingual IDE and a single renderer codebase, with a higher memory floor than native widgets. No local HTTP listener. Node handles filesystem, process pipes and SQLite. A profile stores history in a separate directory under userData. Snapshot objects live outside the managed root. Only trusted PMMP installations should be opened. See SECURITY.md.
+
+PMMP 5.44.3 / PHP 8.2 → scheduled PHP collector → local authenticated mailbox → controller. One local OS owner, one reader. A remote filesystem mounted over a trusted SSH connection can be used in observer mode. Server API calls stay on the main thread. The desktop has no public control endpoint. Capability failures leave the IDE available. Compatibility gates and QA scope are in docs.
