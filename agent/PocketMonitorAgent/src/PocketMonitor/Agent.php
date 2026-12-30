@@ -22,6 +22,7 @@ final class Agent extends PluginBase{
     private array $result = [];
     private string $nonce = '';
     private int $lease = 0;
+    private array $seen = [];
 
     protected function onEnable() : void{
         $this->dir = $this->getDataFolder();
@@ -64,8 +65,10 @@ final class Agent extends PluginBase{
             if(is_string($body) && hash_equals(hash_hmac('sha256','request:'.$body,$this->key), (string)($req['mac'] ?? ''))){
                 $q = json_decode($body, true);
                 if(($q['v'] ?? 0) === 1 && abs($now - ($q['ts'] ?? 0)) <= 6 &&
-                    preg_match('/^[a-f0-9]{32}$/D', $q['nonce'] ?? '') && $q['nonce'] !== $this->nonce){
+                    preg_match('/^[a-f0-9]{32}$/D', $q['nonce'] ?? '') && !isset($this->seen[$q['nonce']])){
+                    $this->seen = array_filter($this->seen, static fn($at) => $at >= $now-15);
                     $this->nonce = $q['nonce'];
+                    $this->seen[$this->nonce] = $now;
                     $this->lease = $now + 9;
                     if(($q['instance'] ?? '') === $this->instance && is_file($this->dir . 'allow-control')){
                         $this->action($q);
@@ -87,7 +90,11 @@ final class Agent extends PluginBase{
                 $this->samples[] = [microtime(true), (hrtime(true)-$t)/1e6, $s->getTicksPerSecond(), memory_get_usage(true)];
             }
         }
-        if($this->lease < $now) return;
+        if($this->lease < $now){
+            if($this->lease > 0 && is_file($this->dir . 'snapshot.json')) unlink($this->dir . 'snapshot.json');
+            $this->lease = 0;
+            return;
+        }
         $worlds = $players = $plugins = [];
         foreach($s->getWorldManager()->getWorlds() as $w){
             $worlds[] = [$w->getFolderName(), count($w->getPlayers()), count($w->getLoadedChunks()), count($w->getEntities())];
@@ -105,6 +112,8 @@ final class Agent extends PluginBase{
         $state = [
             'v'=>1, 'agent'=>$this->getDescription()->getVersion(), 'instance'=>$this->instance,
             'nonce'=>$this->nonce, 'seq'=>++$this->seq, 'time'=>microtime(true), 'pid'=>getmypid(),
+            'rx'=>$s->getNetwork()->getBandwidthTracker()->getReceive()->getTotalBytes(),
+            'tx'=>$s->getNetwork()->getBandwidthTracker()->getSend()->getTotalBytes(),
             'tps'=>$s->getTicksPerSecond(), 'avg'=>$s->getTicksPerSecondAverage(), 'load'=>$load,
             'mspt'=>$load >= 100 && $s->getTicksPerSecond() > 0 ? 1000/$s->getTicksPerSecond() : $load/2,
             'php'=>memory_get_usage(true), 'peak'=>memory_get_peak_usage(true), 'online'=>count($s->getOnlinePlayers()),
