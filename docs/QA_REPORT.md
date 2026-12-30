@@ -1,4 +1,14 @@
-# Acceptance report · 0.1.0-alpha.1
+# Acceptance report · 0.1.0-alpha.2
+
+2026-12-30 · Desktop 045678c · Agent 0.1.0-alpha.1 · Linux x64
+
+- [12 unit tests passed](evidence/alpha2-unit.txt), including duplicate archive entries, simulated interruption and recovery.
+- [External PocketMine process](evidence/alpha2-offline.txt) without the plugin blocked start, backup, restore and installation. After exit, backup and selective restore passed. [Pinned CI script output](evidence/alpha2-ci.txt).
+- [Persian Electron interface](evidence/alpha2-interface.txt) recovered deleted text and restored a single file while keeping the neighboring edit. Test harness used a temporary directory and accepted native confirmation prompts. [Capture](../website/assets/selective.webp).
+- Extracted NSIS payload matched all 790 staged files and portable ZIP. Windows runtime checks are pending. A workflow now runs the Windows smoke test before prerelease.
+- Two idle trials are documented in [the benchmark report](BENCHMARK_REPORT.md). No extended soak or player-load test.
+
+## Historical baseline · 0.1.0-alpha.1
 
 Build date 2026-12-30. Debian 13 x86-64, AMD EPYC 9V74 virtual host, Node 24.24.0, PHP 8.2.30 ZTS, PMMP 5.44.3, Agent 0.1.0-alpha.1, Electron 45.8.3. Desktop code and Agent at 9d5a1bf. Local alpha tag includes updated NSIS compression settings, docs, CI and website. See evidence directory for raw unit and integration results.
 

@@ -1,0 +1,11 @@
+php.tgz: OK
+PocketMine-MP.phar: OK
+External PMMP active, no Agent, no owned child
+Blocked while active: start
+Blocked while active: backup
+Blocked while active: restore
+Blocked while active: install
+Read-only manifest verified while active
+After clean stop, full snapshot and selective recovery passed. Entries: 23
+{"mode":"baseline","bootMs":1561.9629169999998,"durationMs":16086.584846000002,"cpu":{"n":8,"average":4.598314122457022,"p95":8.955223880597014,"max":8.955223880597014},"rssBytes":{"n":8,"average":129208320,"p95":129208320,"max":129208320}}
+{"mode":"agent","bootMs":2386.6738189999996,"durationMs":16158.376297000003,"cpu":{"n":8,"average":4.403731312116676,"p95":10.5,"max":10.5},"rssBytes":{"n":8,"average":128172032,"p95":128172032,"max":128172032},"latencyMs":{"n":8,"average":429.50644187499984,"p95":497.6409360000034,"max":497.6409360000034},"tps":{"n":8,"average":20,"p95":20,"max":20},"estimatedMspt":{"n":8,"average":0.27125,"p95":0.855,"max":0.855}}

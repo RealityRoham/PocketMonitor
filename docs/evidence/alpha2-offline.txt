@@ -1,0 +1,7 @@
+External PMMP active, no Agent, no owned child
+Blocked while active: start
+Blocked while active: backup
+Blocked while active: restore
+Blocked while active: install
+Read-only manifest verified while active
+After clean stop, full snapshot and selective recovery passed. Entries: 23

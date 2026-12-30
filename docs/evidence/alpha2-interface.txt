@@ -1,0 +1,2 @@
+PASS: deleted file recovered from the editor
+PASS: Persian UI selected one file and preserved its sibling

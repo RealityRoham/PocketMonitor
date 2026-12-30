@@ -6,11 +6,13 @@
 
 [فارسی](README.fa.md) · [Setup & builds](docs/BUILD.md) · [Compatibility](docs/COMPATIBILITY.md) · [Test evidence](docs/QA_REPORT.md) · [Change log](CHANGELOG.md)
 
-![License MIT](https://img.shields.io/badge/license-MIT-60ebba) ![PMMP tested](https://img.shields.io/badge/tested-PMMP%205.44.3-5daafa) ![Channel](https://img.shields.io/badge/alpha-0.1.0--alpha.1-f4bf62)
+![License MIT](https://img.shields.io/badge/license-MIT-60ebba) ![PMMP tested](https://img.shields.io/badge/tested-PMMP%205.44.3-5daafa) ![Channel](https://img.shields.io/badge/alpha-0.1.0--alpha.2-f4bf62)
 
 Windows x64 desktop and PHP plugin for PocketMine-MP. English and Persian interfaces. **Test build** with unsigned Windows packages. The server and desktop interface were exercised on Linux. Use a disposable copy until the [release checks](docs/QA_REPORT.md) pass.
 
 ![Live MSPT, CPU and PHP metrics](website/assets/overview.webp)
+
+**Desktop alpha 2** adds selective recovery, deleted file recovery and checks for active servers without an Agent. Agent alpha 1 is unchanged.
 
 ## First connection
 

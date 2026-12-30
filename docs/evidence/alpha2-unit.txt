@@ -1,0 +1,20 @@
+✔ real UTF-8 atomic save, external conflict, revision, copy, move, delete (9.898571ms)
+✔ denies path escapes, links, ADS, key, device and binary (1.930317ms)
+✔ deduplication, verification, corruption rejection and restore rollback copy (25.186435ms)
+✔ rejects forged archive paths and wrong owner (6.55011ms)
+✔ signed handshake and negative checks (1.758488ms)
+✔ observer denies writes, control, Git and benchmark, persists history (11.043141ms)
+✔ stable and prerelease filtering, downgrade prevention, log masking (0.865288ms)
+✔ recover a deleted UTF-8 file and reject overwrites (11.14868ms)
+✔ restoring selected file retains changes elsewhere, preserves pre-restore snapshot (23.637526ms)
+✔ server.lock stops install, start and disk changes even before any Agent connection (255.80771ms)
+✔ rejects duplicate paths, conflicting entry types, invalid revisions and tampered original (11.152061ms)
+✔ interruption leaves a pre-restore journal, safe re-run removes it (12.299429ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 744.133656
