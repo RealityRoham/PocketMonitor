@@ -6,8 +6,7 @@ OutFile "../build/PocketMonitor-Setup.exe"
 RequestExecutionLevel user
 InstallDir "$LOCALAPPDATA\Programs\PocketMonitor"
 InstallDirRegKey HKCU "Software\PocketMonitor" "InstallDir"
-SetCompressor /SOLID lzma
-SetCompressorDictSize 16
+SetCompressor zlib
 !define MUI_ICON "../apps/desktop/assets/logo.ico"
 !define MUI_UNICON "../apps/desktop/assets/logo.ico"
 !define MUI_ABORTWARNING

@@ -1,0 +1,22 @@
+# Acceptance report · 0.1.0-alpha.1
+
+Build date 2026-12-30. Debian 13 x86-64, AMD EPYC 9V74 virtual host, Node 24.24.0, PHP 8.2.30 ZTS, PMMP 5.44.3, Agent 0.1.0-alpha.1, Electron 45.8.3. Desktop code and Agent at 9d5a1bf. Local alpha tag includes updated NSIS compression settings, docs, CI and website. See evidence directory for raw unit and integration results.
+
+| Area | Outcome | Evidence and scope |
+|---|---|---|
+| A Installer | Build pass, execution not run | NSIS Unicode shell, x64 payload. Extracted 790 app files matched portable staging byte for byte. Windows path, shortcut, reinstall, user-data removal and uninstall flows need Windows. |
+| B Agent | Partial | Loaded PHAR, challenge/response, missing Agent and schema, wrong key and stale response unit tests. No remote transport test. |
+| C Metrics | Partial | Two separate server instances, 43 timing records in one run, SQLite null gap survives reopen. No flame graph, DB instrumentation, attribution validation or real client joins. |
+| D IDE | Partial | Local create-by-copy, move, revision, delete, UTF-8 atomic save, external conflict, binary refusal, symbolic link and traversal checks. No PHP LSP, terminal, project-wide replace, split view, Git commit/push or auto save. |
+| E Control | Partial | Linux start.sh with working directory, status via stdin, console output, duplicate start rejected, graceful stop keeping peer running. Windows batch, crash backoff and unattended restart untested. |
+| F Players and worlds | Partial | Empty player list and default world read. No authenticated Bedrock client. Moderation, non-default world unload and permissions not live tested. No player session analytics, heatmap or entity cleanup. |
+| G Benchmark | Partial | Explicitly enabled isolated test server. Capture and abort verified. No DB, chunk, ramp or capacity tests. No automated tuning. |
+| H Backup | Partial | Temporary root, content deduplication, verification, corruption and forged paths rejected, restore and pre-restore snapshot. No interruption, live database, low-space or scheduled backup test. |
+| I Multiple servers | Local pass | Simultaneous sessions, distinct IDs, separate ports, second stopped with first still connected. SSHFS not run. |
+| J Security | Partial | Observer denial tests, IPC origin check by review, masking test, dependency audit. Alert delivery, quiet hours, external channels and role matrix incomplete. |
+| K Updates | Partial | SemVer and stable/prerelease units passed. No live release, signing key, installation or rollback exercise. |
+| L UI | Partial | Offscreen Electron on Linux. Real PMMP data, app navigation and EN/FA dashboard captures. Automated test bypassed native confirmation UI only in the test harness. Windows DPI, manual chooser, screen readers and full translation review outstanding. |
+| M Soak | Not run | Short acceptance sessions only. See BENCHMARK_REPORT.md. |
+| N Publishing | Partial | Website preview verified in both languages and private deployment confirmed. No GitHub push, public release, Pages, GitHub Actions run or browser download test. |
+
+Do not label stable. This alpha is intended for isolated test copies. Production release requires Windows verification, stronger isolation and recovery, representative client load, outstanding feature work and long-duration measurements.

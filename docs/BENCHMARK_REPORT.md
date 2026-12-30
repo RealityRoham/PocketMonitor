@@ -1,0 +1,6 @@
+# Measurements
+See evidence/dual.log.txt. On Debian x86-64 two local PMMP servers reported distinct instance IDs. Server B became observable alongside A after 5.583 seconds, including startup, polling delay and handshake. B was online for about 15 seconds at the last process sample, with 129,441,792 bytes RSS and a sampled 2.01% process CPU. No real players were connected. This is a functional run, not a capacity measurement.
+
+During the short timing window the Agent task had 15 calls, 17.7297 ms inclusive, 1.18198 ms average and a 4.8163 ms peak. This includes sample collection, file I/O and a brief CPU test. A controlled comparison with the Agent disabled was not performed. Six desktop MSPT estimates averaged 0.841 ms, range 0.19–1.79 ms. The Agent's bounded sqrt loop returned eight samples before manual abort. Its nearest-rank p95 was 0.247454 ms.
+
+The chart uses rounded tick load at 20 TPS, or reciprocal TPS when saturated. Samples are sparse. Missing observations are gaps. The chart’s p95 and p99 require at least 100 measurements. There is no 72-hour, UI latency, memory leak, handle, desktop power, Windows startup or production overhead result. The brief Electron captures each lasted under a minute.

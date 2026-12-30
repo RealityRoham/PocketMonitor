@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PocketMonitor — PocketMine-MP server tools</title>
+    <meta
+      name="description"
+      content="Inspect real PocketMine-MP tick rates and plugin timings, edit server files and review the console from a bilingual Windows desktop app."
+    />
+    <meta property="og:title" content="PocketMonitor" />
+    <meta property="og:image" content="assets/valley.webp" />
+    <meta name="theme-color" content="#061523" />
+    <link rel="icon" href="assets/logo.svg" />
+    <link rel="preload" href="assets/valley.webp" as="image" />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#home" dir="ltr"
+          ><img
+            width="35"
+            height="35"
+            src="assets/logo.svg"
+            alt=""
+          />Pocket<span>Monitor</span></a
+        >
+        <nav>
+          <a href="#tour" data-t="tour">App tour</a
+          ><a href="#setup" data-t="setup">Setup guide</a
+          ><a href="#faq" data-t="faq">FAQ</a>
+        </nav>
+        <div class="links">
+          <button id="lang"><i class="languages"></i>فارسی</button
+          ><a class="small" href="#download" data-t="download">Downloads</a>
+        </div>
+      </div>
+    </header>
+    <main id="home">
+      <div class="hero">
+        <div class="wrap">
+          <div class="copy">
+            <div class="pixel" dir="ltr">
+              POCKETMINE-MP<span> / </span> WINDOWS
+            </div>
+            <h1 data-t="h">Your server.<br /><em>Every tick.</em></h1>
+            <p data-t="sub">
+              Spot a TPS drop, trace it to a plugin task and check the console.
+              All from one desktop window.
+            </p>
+            <div class="actions">
+              <a class="btn" href="#tour"
+                ><i class="monitor"></i
+                ><b data-t="explore">Explore the app</b></a
+              ><a href="#setup" class="btn ghost"
+                ><i class="guide"></i><b data-t="setup">Setup guide</b></a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+      <section class="wrap" id="tour">
+        <div class="heading">
+          <div>
+            <div class="pixel" data-t="inside">INSIDE POCKETMONITOR</div>
+            <h2 data-t="look">A closer look</h2>
+          </div>
+          <p data-t="real">
+            Captured on a local test server running PocketMine-MP 5.44.3 and PHP
+            8.2.30.
+          </p>
+        </div>
+        <div class="tabs"></div>
+        <figure>
+          <img
+            id="shot"
+            src="assets/overview.webp"
+            width="1500"
+            height="1000"
+            alt="Performance dashboard"
+          />
+          <figcaption></figcaption>
+        </figure>
+      </section>
+      <div class="stripe">
+        <section class="wrap split" id="setup">
+          <div>
+            <div class="pixel">POCKETMONITORAGENT</div>
+            <h2 data-t="connect">Connect your server</h2>
+            <p data-t="connecttext">
+              The Agent collects metrics inside PocketMine. Your desktop reads
+              signed snapshots from the server folder. No public monitoring port
+              is required.
+            </p>
+          </div>
+          <ol>
+            <li>
+              <h3 data-t="first">Select the server folder</h3>
+              <p data-t="firstp">
+                Launch PocketMonitor and choose the folder containing
+                server.properties. Use a test copy for this alpha.
+              </p>
+            </li>
+            <li>
+              <h3 data-t="second">Add the Agent</h3>
+              <p data-t="secondp">
+                With the server stopped, place PocketMonitorAgent.phar in
+                plugins. Start the server once so the Agent generates its
+                pairing key.
+              </p>
+            </li>
+            <li>
+              <h3 data-t="third">Check the connection</h3>
+              <p data-t="thirdp">
+                Look for Online and live TPS. To profile a trusted test
+                instance, enable control in Settings and start a 30-second
+                capture.
+              </p>
+            </li>
+          </ol>
+        </section>
+      </div>
+      <section class="wrap split" id="faq">
+        <div>
+          <div class="pixel">FAQ</div>
+          <h2 data-t="faq">Questions</h2>
+        </div>
+        <div id="questions"></div>
+      </section>
+      <div class="stripe">
+        <section class="wrap" id="download">
+          <div class="pixel">V0.1.0-ALPHA.1</div>
+          <h2 data-t="download">Downloads</h2>
+          <p id="release" data-t="availability">
+            The Windows build is unsigned and has not been tested on Windows.
+            There is no verified stable download yet.
+          </p>
+          <div class="actions">
+            <a class="btn" id="desktop" hidden></a
+            ><a class="btn" href="PocketMonitorAgent.zip" download
+              ><i class="download"></i><b data-t="agent">Agent & source</b></a
+            ><a class="btn ghost" href="PocketMonitor-Code.zip" download
+              ><i class="code"></i><b data-t="source">Desktop source</b></a
+            >
+          </div>
+          <details>
+            <summary data-t="changes">Release notes</summary>
+            <p data-t="changelog">
+              First alpha with local telemetry, timing capture, file editing,
+              console controls, alerts and offline snapshots. Full SSH
+              management and automatic installation of updates are pending.
+            </p>
+          </details>
+        </section>
+      </div>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="#home" dir="ltr"
+        ><img src="assets/logo.svg" width="28" alt="" />Pocket<span
+          >Monitor</span
+        ></a
+      ><a href="https://github.com/RealityRoham" dir="ltr"
+        >GitHub · RealityRoham</a
+      ><a href="LICENSE.txt">MIT License</a>
+    </footer>
+    <script src="site.js"></script>
+  </body>
+</html>

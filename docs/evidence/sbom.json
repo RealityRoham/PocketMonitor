@@ -1,0 +1,260 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:df47f862-72fe-450a-9060-14f2f4f342c0",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-30T15:57:02.042Z",
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ],
+    "tools": [
+      {
+        "vendor": "npm",
+        "name": "cli",
+        "version": "11.21.3"
+      }
+    ],
+    "component": {
+      "bom-ref": "pocketmonitor@0.1.0-alpha.1",
+      "type": "library",
+      "name": "desktop",
+      "version": "0.1.0-alpha.1",
+      "scope": "required",
+      "purl": "pkg:npm/pocketmonitor@0.1.0-alpha.1",
+      "properties": [],
+      "externalReferences": [],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "codemirror@5.65.20",
+      "type": "library",
+      "name": "codemirror",
+      "version": "5.65.20",
+      "scope": "required",
+      "author": "Marijn Haverbeke",
+      "description": "Full-featured in-browser code editor",
+      "purl": "pkg:npm/codemirror@5.65.20",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/codemirror/-/codemirror-5.65.20.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/codemirror/CodeMirror.git"
+        },
+        {
+          "type": "website",
+          "url": "https://codemirror.net/5/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "8b974b0c3c7090509b863bcbda93634a1b288e82f75c7c83c2c1afd63a844d4a16fa5ce904a2aa353516810c1500e6b4b549b80707a44f8e79ba369f8bca5ac8"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "pidusage@4.0.1",
+      "type": "library",
+      "name": "pidusage",
+      "version": "4.0.1",
+      "scope": "required",
+      "author": "soyuka",
+      "description": "Cross-platform process cpu % and memory usage of a PID",
+      "purl": "pkg:npm/pidusage@4.0.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/pidusage/-/pidusage-4.0.1.tgz"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/soyuka/pidusage"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/soyuka/pidusage/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "c821f676d2c77c4067ce51d4272991fd9d6737678f1b79b7f7632ff131654cfd41d319293103470277e46349f6b408ba71e28ee985a1c587d9f7a578bd5921fe"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "safe-buffer@5.2.1",
+      "type": "library",
+      "name": "safe-buffer",
+      "version": "5.2.1",
+      "scope": "required",
+      "author": "Feross Aboukhadijeh",
+      "description": "Safer Node.js Buffer API",
+      "purl": "pkg:npm/safe-buffer@5.2.1",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.2.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git://github.com/feross/safe-buffer.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/feross/safe-buffer"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/feross/safe-buffer/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ae9dd2a34eca71d9a629b1af81a37141226bedb1954959394bd12ad45fa9a5b468ef4f9879a0f1930e4377c34f37e183e9b8e7626d95b8fb825e6a6e62f9825d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "semver@7.8.6",
+      "type": "library",
+      "name": "semver",
+      "version": "7.8.6",
+      "scope": "required",
+      "author": "GitHub Inc.",
+      "description": "The semantic version parser used by npm.",
+      "purl": "pkg:npm/semver@7.8.6",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/npm/node-semver.git"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f65a52494e0c972de6aedaeec0bb3578b2bafa0cdbcea78117044d8c88c4fbd2ee0e959d61cb6b4254377a3d489608bb8249e9b134673e82cff03a421ea1c827"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "yaml@2.8.3",
+      "type": "library",
+      "name": "yaml",
+      "version": "2.8.3",
+      "scope": "required",
+      "author": "Eemeli Aro <eemeli@gmail.com>",
+      "description": "JavaScript parser and stringifier for YAML",
+      "purl": "pkg:npm/yaml@2.8.3",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/yaml/-/yaml-2.8.3.tgz"
+        },
+        {
+          "type": "website",
+          "url": "https://eemeli.org/yaml/"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "02f6da08b38ed8eb70fe55b96e687d77f58475c0c5750a766766541f7a57f54da2872518d27bcbbfb27a4eb5a8c2495118f61b07f22e20c7d88316823e0e41a6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pocketmonitor@0.1.0-alpha.1",
+      "dependsOn": [
+        "codemirror@5.65.20",
+        "pidusage@4.0.1",
+        "semver@7.8.6",
+        "yaml@2.8.3"
+      ]
+    },
+    {
+      "ref": "codemirror@5.65.20",
+      "dependsOn": []
+    },
+    {
+      "ref": "pidusage@4.0.1",
+      "dependsOn": [
+        "safe-buffer@5.2.1"
+      ]
+    },
+    {
+      "ref": "safe-buffer@5.2.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "semver@7.8.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "yaml@2.8.3",
+      "dependsOn": []
+    }
+  ]
+}

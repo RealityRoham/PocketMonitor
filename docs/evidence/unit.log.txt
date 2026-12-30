@@ -1,0 +1,15 @@
+✔ real UTF-8 atomic save, external conflict, revision, copy, move, delete (22.92038ms)
+✔ denies path escapes, links, ADS, key, device and binary (1.772389ms)
+✔ deduplication, verification, corruption rejection and restore rollback copy (29.769597ms)
+✔ rejects forged archive paths and wrong owner (6.283288ms)
+✔ signed handshake and negative checks (2.84422ms)
+✔ observer denies writes, control, Git and benchmark, persists history (14.252372ms)
+✔ stable and prerelease filtering, downgrade prevention, log masking (0.620568ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 679.359668
