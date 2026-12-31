@@ -1,3 +1,13 @@
+# Acceptance report · 0.2.0-alpha.1
+
+2026-12-31 · [Operator guide](WORKBENCH.md) · [Initial Windows CI run](https://github.com/RealityRoham/PocketMonitor/actions/runs/52944780743)
+
+- [17 tests](evidence/v02-tests.txt) passed. Coverage includes select-and-review AI attachments, confirmation cancellation and both response formats with a simulated transport, archive extraction, typed fields, a plugin scaffold and pack stack changes. PHP independently opened a generated PHAR.
+- [Linux Electron tour](evidence/v02-tour.txt) exercised seven pages against a live Agent. A signed announcement was echoed by a local 5.44.3 server. The 5.40.0 Normal preview completed with 256 tiles on a separate worker. No Bedrock client was connected.
+- Windows CI passed on 70063ae. Check the tagged workflow for the published build. Release requires both Linux checks and Windows launch, repair and removal.
+- Website checks at 390 and 1440 pixels in English and Persian covered gallery selection and image zoom. The temporary offscreen test process exited abnormally during teardown after all four captures.
+- No live Docker daemon, paid AI credential, instrumented production database, real inventory edit or multi-day load test was used. Real-world capacity and hardware coverage remain unverified. Review the [security notes](SECURITY_REPORT.md).
+
 # Acceptance report · 0.1.0-alpha.2
 
 2026-12-30 · Desktop 045678c · Agent 0.1.0-alpha.1 · Linux x64

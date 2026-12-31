@@ -1,0 +1,25 @@
+✔ real UTF-8 atomic save, external conflict, revision, copy, move, delete (11.640437ms)
+✔ denies path escapes, links, ADS, key, device and binary (1.086082ms)
+✔ deduplication, verification, corruption rejection and restore rollback copy (7.852341ms)
+✔ rejects forged archive paths and wrong owner (3.501944ms)
+✔ signed handshake and negative checks (1.243099ms)
+✔ observer denies writes, control, Git and benchmark, persists history (6.146502ms)
+✔ stable and prerelease filtering, downgrade prevention, log masking (1.027643ms)
+✔ recover a deleted UTF-8 file and reject overwrites (11.538273ms)
+✔ restoring selected file retains changes elsewhere, preserves pre-restore snapshot (23.824263ms)
+✔ server.lock stops install, start and disk changes even before any Agent connection (529.053793ms)
+✔ rejects duplicate paths, conflicting entry types, invalid revisions and tampered original (4.000207ms)
+✔ interruption leaves a pre-restore journal, safe re-run removes it (55.357396ms)
+✔ local provider receives only confirmed messages and selected text (18.618397ms)
+✔ fields preserve scalar types, nesting and property comments (32.644059ms)
+✔ studio generates a PHAR and refuses traversal (13.925402ms)
+✔ health score explains latency, ticks and sustained memory growth (0.560137ms)
+✔ offline ZIP roundtrip and resource pack enable/disable (241.216438ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1282.974064
