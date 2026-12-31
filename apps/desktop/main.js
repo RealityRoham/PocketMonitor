@@ -19,6 +19,7 @@ const profiles = new Map(),
   index = path.join(__dirname, "index.html"),
   icon = path.join(__dirname, "assets/logo.png");
 const repo = "RealityRoham/PocketMonitor";
+let mini;
 let win,
   home,
   store,
@@ -145,6 +146,112 @@ async function route(op, id, a) {
   }
   const c = profiles.get(id);
   assert(c);
+  if (op === "chat") return require("./assistant").chat(a, confirm);
+  if (op === "attach") {
+    const d = await dialog.showOpenDialog(win, { properties: ["openFile"] });
+    if (!d.canceled) return require("./assistant").attachment(d.filePaths[0]);
+    return "";
+  }
+  if (op === "mini") {
+    if (mini && !mini.isDestroyed()) {
+      mini.close();
+      return;
+    }
+    const view = (mini = new BrowserWindow({
+      width: 364,
+      height: 150,
+      alwaysOnTop: true,
+      autoHideMenuBar: true,
+      resizable: false,
+      backgroundColor: "#09111a",
+      webPreferences: { sandbox: true, contextIsolation: true },
+    }));
+    await view.loadFile(path.join(__dirname, "mini.html"));
+    const draw = () => {
+      if (view.isDestroyed()) return;
+      const s = c.state;
+      const line =
+        c.p.name +
+        " · " +
+        (s
+          ? s.tps +
+            " TPS · " +
+            (c.proc?.cpu?.toFixed(1) ?? "—") +
+            "% CPU · " +
+            Math.round(s.php / 1048576) +
+            " MiB PHP"
+          : "Offline");
+      view.webContents
+        .executeJavaScript(
+          "document.querySelector('p').textContent=" + JSON.stringify(line),
+        )
+        .catch(() => {});
+    };
+    draw();
+    const timer = setInterval(draw, 2000);
+    view.once("closed", () => clearInterval(timer));
+    return;
+  }
+  if (op === "fields") return require("./studio").fields(a);
+  if (op === "lint") return require("./studio").lint(a.text);
+  if (["zipDir", "project", "packs", "docker", "manage"].includes(op)) {
+    assert(c.p.admin && !c.p.remote && !c.worker, "Local admin required");
+    if (op === "zipDir") {
+      if (a.clear) delete c.p.zip;
+      else {
+        const d = await dialog.showOpenDialog(win, {
+          properties: ["openDirectory", "createDirectory"],
+        });
+        if (d.canceled) return;
+        const dest = fs.realpathSync(d.filePaths[0]);
+        for (const root of [
+          home,
+          ...Array.from(profiles.values(), (x) => x.root),
+        ])
+          assert(
+            dest !== root && !dest.startsWith(root + path.sep),
+            "Select an external directory",
+          );
+        c.p.zip = dest;
+      }
+      save();
+      return;
+    }
+    if (op === "manage") {
+      assert(
+        a.world &&
+          JSON.stringify(a.world).length <= 500 &&
+          (await confirm(c.p.name, JSON.stringify(a.world))),
+      );
+      return c.run(op, a);
+    }
+    if (op === "project") {
+      assert(
+        await confirm(
+          a.create ? "Create under plugins" : "Build PHAR",
+          c.root + "\n" + a.name,
+        ),
+      );
+      const result = require("./studio").project(c.root, a.name, a.create);
+      if (a.create) return result;
+      const d = await dialog.showSaveDialog(win, {
+        defaultPath: a.name + ".phar",
+      });
+      if (!d.canceled) {
+        fs.writeFileSync(d.filePath, result, { flag: "wx" });
+        return d.filePath;
+      }
+      return "";
+    }
+    const services = require("./services");
+    if (op === "docker") {
+      if (a.op) assert(await confirm("Docker · " + a.op, a.id));
+      return services.docker(a.op, a.id);
+    }
+    if (a.file)
+      assert(await confirm("Toggle resource pack", c.root + "\n" + a.file));
+    return services.packs(c.root, a.file);
+  }
   if (op === "history") return c.history(a.hours, a.metric, a.offset);
   if (op === "remove") {
     assert(!c.child && !c.worker);
