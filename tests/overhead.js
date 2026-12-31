@@ -20,6 +20,9 @@ async function bench() {
   const [php, pmmp, agent, seconds = "60"] = process.argv.slice(2);
   assert(+seconds >= 10 && +seconds <= 259200);
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "pocket-load-"));
+  const access = path.join(cwd, "plugin_data", "PocketMonitorAgent");
+  fs.mkdirSync(access, { recursive: true });
+  fs.writeFileSync(path.join(access, "allow-control"), "");
   fs.mkdirSync(path.join(cwd, "plugins"));
   fs.writeFileSync(
     path.join(cwd, "server.properties"),
@@ -61,6 +64,11 @@ async function bench() {
         const t = performance.now();
         if (mode === "agent") {
           const state = await sample(cwd);
+          assert(
+            state.control &&
+              typeof state.atlas.seed === "string" &&
+              Array.isArray(state.queries),
+          );
           latency.push(performance.now() - t);
           tps.push(state.tps);
           mspt.push(state.mspt);

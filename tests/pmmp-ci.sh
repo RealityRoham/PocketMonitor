@@ -15,3 +15,6 @@ sed -i "1i extension_dir=$extdir" bin/php7/bin/php.ini
 cd "$root"
 node tests/offline.js "$work/bin/php7/bin/php" "$work/PocketMine-MP.phar"
 node tests/overhead.js "$work/bin/php7/bin/php" "$work/PocketMine-MP.phar" build/PocketMonitorAgent.phar 15
+curl --fail --retry 2 -L https://github.com/pmmp/PocketMine-MP/releases/download/5.40.0/PocketMine-MP.phar -o "$work/older.phar"
+echo "6f0558b08742483d3c8c529e8e88adddbbbd3f98389d80a6f009e5bc4f889f55  $work/older.phar" | sha256sum -c
+node tests/overhead.js "$work/bin/php7/bin/php" "$work/older.phar" build/PocketMonitorAgent.phar 10
