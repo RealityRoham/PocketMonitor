@@ -176,7 +176,7 @@ function shell() {
         btn("page", names()[i], icons[i], page === i ? "active" : "", i),
     )
     .join("");
-  $("footer").innerHTML = ico("monitor") + " PocketMonitor · α 0.2.0 · 1";
+  $("footer").innerHTML = ico("monitor") + " PocketMonitor · α 0.2.0 · 2";
   $("#bar").innerHTML =
     btn("collapse", "", "menu", "flat") +
     '<select aria-label="Server" id="profile">' +
@@ -567,7 +567,7 @@ function settings() {
         ),
     ) +
     box(
-      "<h2>GitHub · 0.2.0-alpha.1</h2>" +
+      "<h2>GitHub · 0.2.0-alpha.2</h2>" +
         row(
           '<select id="channel">' +
             options(

@@ -1,6 +1,6 @@
 name: PocketMonitorAgent
 main: PocketMonitor\Agent
-version: 0.2.0-alpha.1
-api: 5.40.0
+version: 0.2.0-alpha.2
+api: 5.0.0
 author: RealityRoham
 description: Authenticated local PocketMonitor collector
