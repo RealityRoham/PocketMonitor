@@ -361,6 +361,16 @@ function layout() {
   }
 }
 async function extraAction(a, v) {
+  if (a === "xseed") {
+    await call("manage", { world: { op: "seed" } });
+    previews.add(id);
+    return toast(t("Queued", "در صف"));
+  }
+  if (a === "xpreview") {
+    if (previews.has(id)) previews.delete(id);
+    else previews.add(id);
+    return render();
+  }
   if (["xfile", "xsend", "xclear"].includes(a)) return aiAction(a);
   if (a === "xjump") {
     if (!discard()) return;

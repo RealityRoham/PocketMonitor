@@ -124,8 +124,15 @@ function diagnostic() {
     )
   );
 }
-function atlasView() {
+const previews = new Set();
+function selectedMap() {
   const map = s?.atlas;
+  if (map?.preview && previews.has(id))
+    return { ...map, tiles: map.preview, simulated: true };
+  return map;
+}
+function atlasView() {
+  const map = selectedMap();
   if (!map)
     return box(
       t(
@@ -141,27 +148,48 @@ function atlasView() {
         esc(map.seed) +
         fill +
         map.tiles.length +
-        " chunks",
+        " chunks · " +
+        esc(map.status || "") +
+        (map.preview
+          ? btn(
+              "xpreview",
+              map.simulated
+                ? t("Live", "زنده")
+                : t("Seed preview", "پیش‌نمایش سید"),
+            )
+          : btn(
+              "xseed",
+              t("Generate seed preview", "ساخت نقشه از سید"),
+              "earth",
+              "",
+              "",
+              map.status === "working" || !current.p.admin,
+            )),
     ) +
       '<canvas id="atlas" width="1000" height="460"></canvas><p>' +
-      t(
-        "Surveyed terrain only. Amber indicates player density. Scroll to zoom, drag to pan.",
-        "فقط مناطق نمونه‌برداری شده. رنگ نارنجی تراکم بازیکن‌هاست. با اسکرول زوم و با کشیدن جابه‌جا کنید.",
-      ) +
+      (map.simulated
+        ? t(
+            "Normal generator · 256 × 256 blocks around spawn. No structures or player edits.",
+            "مولد استاندارد، ۲۵۶ در ۲۵۶ بلاک اطراف اسپاون، بدون تغییرات بازیکن‌ها.",
+          )
+        : t(
+            "Surveyed terrain only. Amber indicates player density. Scroll to zoom, drag to pan.",
+            "فقط مناطق نمونه‌برداری شده. رنگ نارنجی تراکم بازیکن‌هاست. با اسکرول زوم و با کشیدن جابه‌جا کنید.",
+          )) +
       "</p>",
   );
 }
 const cameras = new Map();
 function drawAtlas() {
   const canvas = $("#atlas"),
-    map = s?.atlas;
+    map = selectedMap();
   if (!canvas || !map?.tiles.length) return;
   const g = canvas.getContext("2d");
   const xs = map.tiles.map((r) => r[0]),
     zs = map.tiles.map((r) => r[1]);
   const x0 = (Math.min(...xs) + Math.max(...xs) + 1) * 2,
     z0 = (Math.min(...zs) + Math.max(...zs) + 1) * 2;
-  const cam = cameras.get(id) || {
+  const cam = cameras.get(id + !!map.simulated) || {
     x: 0,
     y: 0,
     k: Math.min(
@@ -174,9 +202,9 @@ function drawAtlas() {
         ),
     ),
   };
-  cameras.set(id, cam);
+  cameras.set(id + !!map.simulated, cam);
   const heat = new Map();
-  for (const p of s.roster)
+  for (const p of map.simulated ? [] : s.roster)
     if (p[1] === map.name) {
       const key = [p[2] >> 4, p[4] >> 4].join();
       heat.set(key, (heat.get(key) || 0) + 1);

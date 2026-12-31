@@ -9,6 +9,13 @@ use pocketmine\item\StringToItemParser;
 trait Operations{
     private array $history = [], $muted = [], $queries = [], $atlas = [], $sessions = [];
     private string $inspect = '';
+    private ?array $preview=null;
+    private string $previewState='idle';
+    private int $previewAfter=0;
+    public function finishPreview(mixed $result) : void{
+        $this->preview=is_array($result)?$result:null;
+        $this->previewState=is_array($result)?'ready':'failed';
+    }
     private int $cursor = 0;
 
     private function record(string $kind, string $name, string $text = '') : void{
@@ -49,7 +56,16 @@ trait Operations{
         $action=$a['op']??'';
         $name=trim((string)($a['name']??''));
         $text=trim(mb_substr((string)($a['text']??''),0,180));
-        if($action==='announce' && $text!==''){
+        if($action==='seed'){
+            $w=$sv->getWorldManager()->getDefaultWorld();
+            if(!$w || $this->previewState==='working' || time()<$this->previewAfter) return false;
+            $spawn=$w->getSpawnLocation();
+            $sv->getAsyncPool()->submitTask(new SeedPreview($w->getSeed(),$spawn->getFloorX()>>4,$spawn->getFloorZ()>>4,$this));
+            $this->previewState='working';
+            $this->previewAfter=time()+60;
+            return true;
+        }
+        if($action==='announce'  && $text!==''){
             $sv->broadcastMessage('[Admin] '.$text);
         }else{
             if(!preg_match('/^[a-zA-Z0-9_ ]{1,32}$/D',$name)) return false;
@@ -96,7 +112,7 @@ trait Operations{
                 if(count($this->atlas)>1024) unset($this->atlas[array_key_first($this->atlas)]);
                 if(hrtime(true)>$budget) break;
             }
-            $map=['seed'=>(string)$w->getSeed(),'name'=>$w->getFolderName(),'tiles'=>array_values($this->atlas)];
+            $map=['seed'=>(string)$w->getSeed(),'name'=>$w->getFolderName(),'tiles'=>array_values($this->atlas),'preview'=>$this->preview,'status'=>$this->previewState];
         }
         $details=$items=[];
         foreach($sv->getOnlinePlayers() as $p){

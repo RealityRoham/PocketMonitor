@@ -59,6 +59,7 @@ async function bench() {
         tps = [],
         mspt = [];
       await stats(proc.pid);
+      let survey = false;
       const startSamples = performance.now();
       while (performance.now() - startSamples < seconds * 1000) {
         const t = performance.now();
@@ -70,6 +71,17 @@ async function bench() {
               Array.isArray(state.queries),
           );
           latency.push(performance.now() - t);
+          if (!survey) {
+            const scheduled = await sample(cwd, state.instance, "manage", {
+              op: "seed",
+            });
+            assert.equal(scheduled.result[1], true);
+            survey = true;
+          }
+          if (state.atlas.status === "ready")
+            assert.equal(state.atlas.preview.length, 256);
+          if (state.atlas.status === "failed")
+            throw Error("Seed preview failed");
           tps.push(state.tps);
           mspt.push(state.mspt);
         }

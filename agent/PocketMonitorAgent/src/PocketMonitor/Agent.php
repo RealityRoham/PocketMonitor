@@ -59,6 +59,7 @@ final class Agent extends PluginBase implements \pocketmine\event\Listener{
     private function poll() : void{
         $s = $this->getServer();
         $now = time();
+        $previousNonce=$this->nonce;
         $file = $this->dir . 'request.json';
         clearstatcache(true, $file);
         if(is_file($file) && !is_link($file) && filesize($file) < 4096){
@@ -97,6 +98,7 @@ final class Agent extends PluginBase implements \pocketmine\event\Listener{
             $this->lease = 0;
             return;
         }
+        if($previousNonce===$this->nonce) return;
         $worlds = $players = $plugins = [];
         foreach($s->getWorldManager()->getWorlds() as $w){
             $worlds[] = [$w->getFolderName(), count($w->getPlayers()), count($w->getLoadedChunks()), count($w->getEntities())];
