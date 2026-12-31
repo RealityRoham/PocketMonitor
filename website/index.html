@@ -1,167 +1,146 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>PocketMonitor — PocketMine-MP server tools</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070b19" />
     <meta
       name="description"
-      content="Inspect real PocketMine-MP tick rates and plugin timings, edit server files and review the console from a bilingual Windows desktop app."
+      content="PocketMonitor for Windows. Profile PocketMine-MP plugins, inspect world terrain and investigate server lag."
     />
-    <meta property="og:title" content="PocketMonitor" />
-    <meta property="og:image" content="assets/valley.webp" />
-    <meta name="theme-color" content="#061523" />
+    <meta
+      property="og:image"
+      content="https://realityroham.github.io/PocketMonitor/assets/observatory.webp"
+    />
+    <title>PocketMonitor · PocketMine-MP server tools</title>
     <link rel="icon" href="assets/logo.svg" />
-    <link rel="preload" href="assets/valley.webp" as="image" />
     <link rel="stylesheet" href="site.css" />
   </head>
   <body>
     <header>
-      <div class="wrap bar">
-        <a class="brand" href="#home" dir="ltr"
+      <nav>
+        <a class="brand" href="#" dir="ltr"
           ><img
-            width="35"
-            height="35"
+            width="34"
+            height="34"
             src="assets/logo.svg"
             alt=""
           />Pocket<span>Monitor</span></a
-        >
-        <nav>
-          <a href="#tour" data-t="tour">App tour</a
-          ><a href="#setup" data-t="setup">Setup guide</a
-          ><a href="#faq" data-t="faq">FAQ</a>
-        </nav>
-        <div class="links">
-          <button id="lang"><i class="languages"></i>فارسی</button
-          ><a class="small" href="#download" data-t="download">Downloads</a>
-        </div>
-      </div>
+        ><a href="#tour" data-fa="گشت در برنامه">Tour</a
+        ><a href="#guide" data-fa="راهنما">Field guide</a
+        ><a href="https://github.com/RealityRoham/PocketMonitor">GitHub ↗</a
+        ><button id="lang">فارسی</button>
+      </nav>
     </header>
-    <main id="home">
-      <div class="hero">
+    <main>
+      <section class="hero">
         <div class="wrap">
           <div class="copy">
-            <div class="pixel" dir="ltr">
-              POCKETMINE-MP<span> / </span> WINDOWS
-            </div>
-            <h1 data-t="h">Your server.<br /><em>Every tick.</em></h1>
-            <p data-t="sub">
-              Spot a TPS drop, trace it to a plugin task and check the console.
-              All from one desktop window.
-            </p>
-            <div class="actions">
-              <a class="btn" href="#tour"
-                ><i class="monitor"></i
-                ><b data-t="explore">Explore the app</b></a
-              ><a href="#setup" class="btn ghost"
-                ><i class="guide"></i><b data-t="setup">Setup guide</b></a
-              >
-            </div>
-          </div>
-        </div>
-      </div>
-      <section class="wrap" id="tour">
-        <div class="heading">
-          <div>
-            <div class="pixel" data-t="inside">INSIDE POCKETMONITOR</div>
-            <h2 data-t="look">A closer look</h2>
-          </div>
-          <p data-t="real">
-            Live views use PocketMine-MP 5.44.3 and PHP 8.2.30. The recovery test used a temporary workspace.
-          </p>
-        </div>
-        <div class="tabs"></div>
-        <figure>
-          <img
-            id="shot"
-            src="assets/overview.webp"
-            width="1500"
-            height="1000"
-            alt="Performance dashboard"
-          />
-          <figcaption></figcaption>
-        </figure>
-      </section>
-      <div class="stripe">
-        <section class="wrap split" id="setup">
-          <div>
-            <div class="pixel">POCKETMONITORAGENT</div>
-            <h2 data-t="connect">Connect your server</h2>
-            <p data-t="connecttext">
-              The Agent collects metrics inside PocketMine. Your desktop reads
-              signed snapshots from the server folder. No public monitoring port
-              is required.
-            </p>
-          </div>
-          <ol>
-            <li>
-              <h3 data-t="first">Select the server folder</h3>
-              <p data-t="firstp">
-                Launch PocketMonitor and choose the folder containing
-                server.properties. Use a test copy for this alpha.
-              </p>
-            </li>
-            <li>
-              <h3 data-t="second">Add the Agent</h3>
-              <p data-t="secondp">
-                With the server stopped, place PocketMonitorAgent.phar in
-                plugins. Start the server once so the Agent generates its
-                pairing key.
-              </p>
-            </li>
-            <li>
-              <h3 data-t="third">Check the connection</h3>
-              <p data-t="thirdp">
-                Look for Online and live TPS. To profile a trusted test
-                instance, enable control in Settings and start a 30-second
-                capture.
-              </p>
-            </li>
-          </ol>
-        </section>
-      </div>
-      <section class="wrap split" id="faq">
-        <div>
-          <div class="pixel">FAQ</div>
-          <h2 data-t="faq">Questions</h2>
-        </div>
-        <div id="questions"></div>
-      </section>
-      <div class="stripe">
-        <section class="wrap" id="download">
-          <div class="pixel">V0.1.0-ALPHA.2</div>
-          <h2 data-t="download">Downloads</h2>
-          <p id="release" data-t="availability">
-            Automated Windows launch, install, repair and uninstall checks passed.
-            This unsigned alpha is for use on disposable test servers.
-          </p>
-          <div class="actions">
-            <a class="btn ghost" href="https://github.com/RealityRoham/PocketMonitor/releases"><b data-t="releases">GitHub releases</b></a>
-            <a class="btn" id="desktop" hidden></a
-            ><a class="btn" href="PocketMonitorAgent.zip" download
-              ><i class="download"></i><b data-t="agent">Agent & source</b></a
-            ><a class="btn ghost" href="PocketMonitor-Code.zip" download
-              ><i class="code"></i><b data-t="source">Desktop source</b></a
+            <small>PMMP 5　 /　 WINDOWS x64</small>
+            <h1 data-fa="چه چیزی سرورت رو کند کرده؟">
+              What slowed<br />your server?
+            </h1>
+            <p
+              data-fa="زمان اجرای پلاگین‌ها، مصرف حافظه و وضعیت شبکه را کنار هم ببین. از روی نقشه بفهم بازیکن‌ها کجا جمع شده‌اند."
             >
-          </div>
-          <details>
-            <summary data-t="changes">Release notes</summary>
-            <p data-t="changelog">
-              Alpha 2 adds selective restore, recovery of deleted text files and checks for running servers. The Agent is unchanged.
+              Compare plugin timings, memory growth and network traffic. See
+              where players gather on the world map.
             </p>
-          </details>
-        </section>
-      </div>
+            <div class="row">
+              <a class="primary" href="#download" data-fa="دریافت برنامه ↓"
+                >Get PocketMonitor ↓</a
+              ><a href="#tour" data-fa="مشاهدهٔ محیط برنامه">See the app →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="wrap" id="tour">
+        <small>01　/　DESKTOP</small>
+        <h2 data-fa="داخل برنامه">Inside PocketMonitor</h2>
+        <div class="tour">
+          <div id="tabs"></div>
+          <figure>
+            <button id="zoom">
+              <img
+                id="shot"
+                src="assets/screen13.webp"
+                alt="World atlas"
+                width="1500"
+                height="1000"
+              />
+            </button>
+            <figcaption></figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="guide" class="wrap">
+        <small>02　/　FIELD GUIDE</small>
+        <h2 data-fa="اولین اتصال">Your first connection</h2>
+        <div class="guide">
+          <div>
+            <strong>01</strong>
+            <h3 data-fa="کپی آزمایشی بساز">Start with a copy</h3>
+            <p
+              data-fa="سرور آزمایشی را خاموش کن و فایل پلاگین را در پوشهٔ plugins قرار بده."
+            >
+              Stop a test copy of your server. Place PocketMonitorAgent.phar in
+              plugins.
+            </p>
+          </div>
+          <div>
+            <strong>02</strong>
+            <h3 data-fa="سرور را اضافه کن">Add the server</h3>
+            <p
+              data-fa="در برنامه پوشهٔ حاوی server.properties را انتخاب کن، سپس سرور را اجرا کن."
+            >
+              Choose the folder containing server.properties in the app, then
+              start PocketMine.
+            </p>
+          </div>
+          <div>
+            <strong>03</strong>
+            <h3 data-fa="وضعیت را بررسی کن">Check the signal</h3>
+            <p
+              data-fa="بعد از اتصال، TPS را بررسی کن. برای نقشه دسترسی کنترل را فقط روی سرور مطمئن فعال کن."
+            >
+              Look for Online and TPS. Enable control for the atlas only on a
+              trusted instance.
+            </p>
+          </div>
+        </div>
+        <a
+          id="manual"
+          href="https://github.com/RealityRoham/PocketMonitor/blob/main/docs/WORKBENCH.md"
+          data-fa="راهنمای مصور و انیمیشن ↗"
+          >Illustrated manual & motion guide ↗</a
+        >
+      </section>
+      <section id="download" class="wrap">
+        <small>03　/　0.2.0-ALPHA.1</small>
+        <h2 data-fa="دانلود نسخهٔ آزمایشی">Download the alpha</h2>
+        <p
+          data-fa="فایل‌های ویندوز امضای دیجیتال ندارند. قبل از نصب، SHA-256 را با فهرست همان نسخه مقایسه کن."
+        >
+          Windows packages are unsigned. Check SHA-256 against the matching
+          release before installation.
+        </p>
+        <div class="row" id="files">
+          <a
+            class="primary"
+            href="https://github.com/RealityRoham/PocketMonitor/releases"
+            data-fa="انتشارهای گیت‌هاب"
+            >GitHub releases</a
+          ><a href="PocketMonitorAgent.zip">Agent + source</a
+          ><a href="PocketMonitor-Code.zip">Desktop source</a>
+        </div>
+      </section>
     </main>
     <footer class="wrap">
-      <a class="brand" href="#home" dir="ltr"
-        ><img src="assets/logo.svg" width="28" alt="" />Pocket<span
-          >Monitor</span
-        ></a
-      ><a href="https://github.com/RealityRoham/PocketMonitor" dir="ltr"
-        >GitHub · PocketMonitor</a
-      ><a href="LICENSE.txt">MIT License</a>
+      PocketMonitor　·　RealityRoham　·　<a href="LICENSE.txt">MIT</a>
     </footer>
+    <dialog>
+      <button id="close" aria-label="Close">×</button><img alt="" />
+    </dialog>
     <script src="site.js"></script>
   </body>
 </html>
