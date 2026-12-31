@@ -8,7 +8,7 @@
 
 ۱. از سرور آزمایشی و پروفایل برنامه یک کپی مستقل بگیرید. برنامه را ببندید و سرور را با فرمان stop متوقف کنید. فایل نصب یا پوشهٔ پرتابل را از همان ریلیز دریافت و هش آن را بررسی کنید.
 
-۲. فایل PocketMonitorAgent.phar را در پوشهٔ plugins جایگزین کنید. دو نسخه را کنار هم قرار ندهید. پوشهٔ plugin_data را نگه دارید. برای اتصال، ریشهٔ حاوی server.properties را به برنامه اضافه کنید و بعد سرور را روشن کنید.
+۲. فایل PocketMonitorAgent.phar را در پوشهٔ plugins جایگزین کنید. دو نسخه را کنار هم قرار ندهید. پوشهٔ دادهٔ پلاگین را در plugin_data یا plugins نگه دارید. کلید را بین مسیرها کپی نکنید. برای اتصال، ریشهٔ حاوی server.properties را به برنامه اضافه کنید و بعد سرور را روشن کنید.
 
 ۳. وضعیت Online و نسخهٔ پلاگین را ببینید. در سرور محلی مطمئن، دسترسی مدیریت و سپس کنترل پلاگین را در تنظیمات فعال کنید. این مجوز امکان تغییر موجودی، بن کردن و مشاهدهٔ چت را فراهم می‌کند. خواندن داده‌های اضافی را فقط به افراد مجاز بسپارید.
 
@@ -50,7 +50,7 @@
 
 ## English
 
-Install both artifacts from the same release. Stop the test server, replace the existing Agent, preserve its data directory and restart. Choose a trusted local profile and enable Agent control to see terrain, query timings and the player desk. Keep control disabled on shared mounts. The dashboard can still read core telemetry from the earlier Agent.
+Install both artifacts from the same release. Stop the test server, replace the existing Agent, preserve its data directory under plugin_data or plugins and restart. Choose a trusted local profile and enable Agent control to see terrain, query timings and the player desk. Keep control disabled on shared mounts. The dashboard can still read core telemetry from the earlier Agent.
 
 - **AI** accepts a complete Chat Completions or Anthropic Messages endpoint, model name and a session token. Loopback HTTP is allowed for local services. Select a UTF-8 file up to 64 KiB to insert its contents. Edit out private data. Confirming sends the full thread to the shown host. Clear the session before switching providers or after 16 exchanges. No automatic file access or tool execution.
 - **Backups** writes a separate ZIP alongside the internal snapshot when an external folder is selected. Keep the ZIP private. Restore from the internal snapshot or extract a ZIP into an empty test directory with the server stopped.

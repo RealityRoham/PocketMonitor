@@ -6,13 +6,13 @@
 
 [فارسی](README.fa.md) · [Website](https://realityroham.github.io/PocketMonitor/) · [Releases](https://github.com/RealityRoham/PocketMonitor/releases) · [Setup & builds](docs/BUILD.md) · [Compatibility](docs/COMPATIBILITY.md) · [Test evidence](docs/QA_REPORT.md) · [Change log](CHANGELOG.md)
 
-[![Build](https://github.com/RealityRoham/PocketMonitor/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/RealityRoham/PocketMonitor/actions/workflows/build.yml) ![License MIT](https://img.shields.io/badge/license-MIT-60ebba) ![PMMP tested](https://img.shields.io/badge/tested-PMMP%205.44.3-5daafa) ![Channel](https://img.shields.io/badge/alpha-0.2.0--alpha.1-f4bf62)
+[![Build](https://github.com/RealityRoham/PocketMonitor/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/RealityRoham/PocketMonitor/actions/workflows/build.yml) ![License MIT](https://img.shields.io/badge/license-MIT-60ebba) ![PMMP tested](https://img.shields.io/badge/tested-PMMP%205.x-5daafa) ![Channel](https://img.shields.io/badge/alpha-0.2.0--alpha.2-f4bf62)
 
 Windows x64 desktop and PHP plugin for PocketMine-MP. English and Persian interfaces. **Test build** with unsigned Windows packages. The [Windows smoke test](https://github.com/RealityRoham/PocketMonitor/actions/runs/52788746773/job/163397546908) passed for the installer and portable build. The server and desktop interface were also exercised on Linux. Use a disposable copy until the [release checks](docs/QA_REPORT.md) pass.
 
 ![Live MSPT, CPU and PHP metrics](website/assets/screen0.webp)
 
-**0.2.0-alpha.1** · Update both desktop and Agent. [Illustrated guide](docs/WORKBENCH.md) · [Release notes](CHANGELOG.md)
+**0.2.0-alpha.2** · PocketMine-MP 5.x starting at [API 5.0.0](docs/PMMP5.md). Update both desktop and Agent. [Illustrated guide](docs/WORKBENCH.md) · [Release notes](CHANGELOG.md)
 
 ![Feature tour](docs/tour.gif)
 
@@ -37,7 +37,7 @@ Captures from Electron 45.8.3 with a local PMMP test instance. Missing data stay
 
 ## FAQ
 
-**Why Limited mode?** Check that the Agent loaded on PMMP 5.44.3 with the correct API. Confirm access to the server's plugin_data folder. File access is available even when telemetry is offline.
+**Why Limited mode?** Confirm that PocketMonitorAgent loaded and that the desktop has access to its data directory under `plugin_data` or `plugins`. If both contain a pairing key, check `plugins.legacy-data-dir` in pocketmine.yml. File access is available even when telemetry is offline.
 
 **Can I manage a remote machine?** Only experimental observation through an existing SSHFS mount. Verify its host key outside PocketMonitor. Native SSH and automatic update installation remain outstanding.
 

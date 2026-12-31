@@ -1,0 +1,26 @@
+✔ real UTF-8 atomic save, external conflict, revision, copy, move, delete (19.204339ms)
+✔ denies path escapes, links, ADS, key, device and binary (3.139626ms)
+✔ deduplication, verification, corruption rejection and restore rollback copy (17.456437ms)
+✔ rejects forged archive paths and wrong owner (6.222135ms)
+✔ signed handshake and negative checks (1.6474ms)
+✔ observer denies writes, control, Git and benchmark, persists history (24.648593ms)
+✔ stable and prerelease filtering, downgrade prevention, log masking (1.141395ms)
+✔ modern and legacy PMMP keys are resolved per server without mixing mailboxes (55.191995ms)
+✔ recover a deleted UTF-8 file and reject overwrites (7.887653ms)
+✔ restoring selected file retains changes elsewhere, preserves pre-restore snapshot (38.050681ms)
+✔ server.lock stops install, start and disk changes even before any Agent connection (446.982452ms)
+✔ rejects duplicate paths, conflicting entry types, invalid revisions and tampered original (25.344118ms)
+✔ interruption leaves a pre-restore journal, safe re-run removes it (23.597639ms)
+✔ local provider receives only confirmed messages and selected text (22.059052ms)
+✔ fields preserve scalar types, nesting and property comments (21.228698ms)
+✔ studio generates a PHAR and refuses traversal (9.854987ms)
+✔ health score explains latency, ticks and sustained memory growth (1.135967ms)
+✔ offline ZIP roundtrip and resource pack enable/disable (224.394234ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 843.874385

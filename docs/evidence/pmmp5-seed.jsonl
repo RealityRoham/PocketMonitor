@@ -1,0 +1,2 @@
+{"version":"5.0.0","layout":"plugins","api":"5.0.0","agent":"0.2.0-alpha.2","pharSHA256":"7c65d6c6d377adf0e9412f490baf41dad522cfb6b27cbc8ae1b4920973d63c83","timers":31,"tiles":33,"preview":256,"passed":true}
+{"version":"5.44.3","layout":"plugin_data","api":"5.44.3","agent":"0.2.0-alpha.2","pharSHA256":"d8b4d87a64124d83659f629c87d6a8e0e142192f6c719fe4684272ff44105539","timers":41,"tiles":36,"preview":256,"passed":true}
