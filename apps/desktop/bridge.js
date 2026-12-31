@@ -36,7 +36,7 @@ function verify(q, raw) {
     "Authentication failed / خطای احراز هویت",
   );
   const s = JSON.parse(body);
-  assert(s.v === 1 && /^0\.1\./.test(s.agent), "Incompatible / ناسازگار");
+  assert(s.v === 1 && /^0\.[12]\./.test(s.agent), "Incompatible / ناسازگار");
   assert(
     Number.isFinite(s.time) &&
       Math.abs(Date.now() / 1000 - s.time) < 8 &&

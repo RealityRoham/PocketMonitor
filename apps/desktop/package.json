@@ -1,7 +1,7 @@
 {
   "name": "pocketmonitor",
   "productName": "PocketMonitor",
-  "version": "0.1.0-alpha.2",
+  "version": "0.2.0-alpha.1",
   "main": "main.js",
   "license": "MIT",
   "scripts": {
@@ -10,8 +10,11 @@
   },
   "dependencies": {
     "codemirror": "5.65.20",
+    "php-parser": "^3.7.0",
     "pidusage": "4.0.1",
     "semver": "7.8.6",
-    "yaml": "2.8.3"
+    "yaml": "2.8.3",
+    "yauzl": "^3.4.0",
+    "yazl": "^3.3.1"
   }
 }

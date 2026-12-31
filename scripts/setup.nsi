@@ -1,7 +1,7 @@
 Unicode True
 !include "MUI2.nsh"
 !include "LogicLib.nsh"
-Name "PocketMonitor 0.1.0-alpha.2"
+Name "PocketMonitor 0.2.0-alpha.1"
 OutFile "../build/PocketMonitor-Setup.exe"
 RequestExecutionLevel user
 InstallDir "$LOCALAPPDATA\Programs\PocketMonitor"
@@ -39,7 +39,7 @@ Section "PocketMonitor" SEC01
  WriteUninstaller "$INSTDIR\Uninstall.exe"
  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\PocketMonitor" "DisplayName" "PocketMonitor"
  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\PocketMonitor" "UninstallString" '"$INSTDIR\Uninstall.exe"'
- WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\PocketMonitor" "DisplayVersion" "0.1.0-alpha.2"
+ WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\PocketMonitor" "DisplayVersion" "0.2.0-alpha.1"
 SectionEnd
 Section "$(DesktopLink)"
  CreateShortcut "$DESKTOP\PocketMonitor.lnk" "$INSTDIR\app\PocketMonitor.exe"
