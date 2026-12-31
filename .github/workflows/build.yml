@@ -79,4 +79,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           test "$GITHUB_REF_NAME" = "v$(node -p "require('./apps/desktop/package.json').version")"
-          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --prerelease --notes-file CHANGELOG.md
+          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --prerelease --notes-file RELEASE.md

@@ -15,3 +15,7 @@ The two sequential runs in [the recorded samples](evidence/alpha2-idle.jsonl) us
 | Agent | 6.27% | 127840256 | 337 ms | 505 ms |
 
 The Agent reported 20 TPS on average and estimated 1.34 ms per tick. The host ran other tasks concurrently. A single pair of short trials cannot establish a typical CPU cost or demonstrate capacity under load.
+
+## 0.2 seed generation
+
+Twelve seconds per mode, six samples, no players. [5.40.0](evidence/seed-540.jsonl) and [5.44.3](evidence/seed-544.jsonl) both reported a mean 20 TPS with one asynchronous preview during the Agent trial. Peak sampled process CPU was 63.68% and 93.03% respectively. The worker uses CPU even while the server meets its tick target. Generate previews during quieter periods. The one-minute cooldown limits repeat requests. These short trials do not measure capacity or long-term overhead.
