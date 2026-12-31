@@ -5,7 +5,7 @@ const fs = require("node:fs"),
   { Worker } = require("node:worker_threads");
 const { DatabaseSync } = require("node:sqlite");
 const { safe, assert, files, atomic, hash, stopped } = require("./files");
-const { sample, dir } = require("./bridge");
+const { sample, agentDir } = require("./bridge");
 const semver = require("semver");
 const version = require("./package.json").version;
 const clean = (s) =>
@@ -125,7 +125,9 @@ class Controller {
     let s = null,
       proc = {};
     try {
-      if (!fs.existsSync(safe(this.root, dir + "pair.key", true)))
+      if (
+        !fs.existsSync(safe(this.root, agentDir(this.root) + "pair.key", true))
+      )
         throw Error(
           this.installed()
             ? "Restart required / راه‌اندازی لازم است"
@@ -464,7 +466,9 @@ class Controller {
     }
     if (op === "start") {
       stopped(this.root);
-      if (fs.existsSync(safe(this.root, dir + "pair.key", true))) {
+      if (
+        fs.existsSync(safe(this.root, agentDir(this.root) + "pair.key", true))
+      ) {
         let active = false;
         try {
           await sample(this.root);
@@ -493,7 +497,7 @@ class Controller {
     }
     if (op === "permission") {
       assert(["allow-control", "test-only"].includes(args.name));
-      const p = safe(this.root, dir + args.name, true);
+      const p = safe(this.root, agentDir(this.root) + args.name, true);
       if (fs.existsSync(p)) fs.unlinkSync(p);
       else fs.writeFileSync(p, "", { flag: "wx" });
       return fs.existsSync(p);

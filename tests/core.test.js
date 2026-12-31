@@ -143,3 +143,47 @@ test("stable and prerelease filtering, downgrade prevention, log masking", () =>
   assert.equal(nextRelease([{ tag_name: "0.0.9" }]), null);
   assert(!clean("password example").includes("example"));
 });
+
+test("modern and legacy PMMP keys are resolved per server without mixing mailboxes", async (t) => {
+  const { root, home } = fixture(t);
+  const { agentDir, request } = require("../apps/desktop/bridge");
+  const modern = "plugin_data/PocketMonitorAgent/",
+    legacy = "plugins/PocketMonitorAgent/";
+  const put = (dir, key) => {
+    fs.mkdirSync(path.join(root, dir), { recursive: true });
+    fs.writeFileSync(path.join(root, dir, "pair.key"), key);
+  };
+  const a = crypto.randomBytes(32).toString("hex"),
+    b = crypto.randomBytes(32).toString("hex");
+  put(legacy, a);
+  assert.equal(agentDir(root), legacy);
+  assert.equal(request(root).key, a);
+  assert(fs.existsSync(path.join(root, legacy, "request.json")));
+  const c = new Controller({ id: "check", root, admin: true }, home);
+  try {
+    await c.run("permission", { name: "allow-control" });
+    assert(fs.existsSync(path.join(root, legacy, "allow-control")));
+    put(modern, b);
+    assert.throws(() => agentDir(root), /Multiple Agent keys/);
+    for (const flag of [false, true]) {
+      fs.writeFileSync(
+        path.join(root, "pocketmine.yml"),
+        "plugins:\n  legacy-data-dir: " + flag + "\n",
+      );
+      const q = request(root);
+      assert.equal(q.key, flag ? a : b);
+      assert.equal(q.dir, flag ? legacy : modern);
+      assert.equal(
+        JSON.parse(
+          JSON.parse(fs.readFileSync(path.join(root, q.dir, "request.json")))
+            .body,
+        ).nonce,
+        q.nonce,
+      );
+    }
+    for (const dir of [modern, legacy])
+      assert.throws(() => read(root, dir + "pair.key"));
+  } finally {
+    c.close();
+  }
+});

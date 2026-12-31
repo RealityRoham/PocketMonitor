@@ -1,3 +1,4 @@
+const { agentDir } = require("../apps/desktop/bridge");
 const { Controller } = require("../apps/desktop/controller");
 const fs = require("node:fs"),
   path = require("node:path"),
@@ -39,7 +40,7 @@ async function live() {
       two.logs.some((x) => /TPS|Server status|tick rate/i.test(x)),
     );
     for (const name of ["allow-control", "test-only"]) {
-      const f = path.join(second, "plugin_data/PocketMonitorAgent", name);
+      const f = path.join(second, agentDir(second), name);
       if (!fs.existsSync(f)) await two.run("permission", { name });
     }
     await until(() => two.state?.control);
