@@ -29,11 +29,11 @@ const t = (en, ir) => (fa ? ir : en),
   date = (x) => new Date(x).toLocaleString(fa ? "fa-IR" : "en-GB");
 const names = () =>
   t(
-    "Overview|Server info|Plugin profiler|IDE & files|Console|Players|Worlds|Stress testing|Backups|Alerts|Settings",
-    "نمای کلی|اطلاعات سرور|پروفایل پلاگین|فایل و کدنویسی|کنسول|بازیکنان|دنیاها|تست فشار|پشتیبان‌ها|هشدارها|تنظیمات",
+    "Overview|Server info|Plugin profiler|IDE & files|Console|Players|Worlds|Stress testing|Backups|Alerts|Settings|AI|Diagnostics|World atlas|Plugin Studio|Server fleet",
+    "نمای کلی|اطلاعات سرور|پروفایل پلاگین|فایل و کدنویسی|کنسول|بازیکنان|دنیاها|تست فشار|پشتیبان‌ها|هشدارها|تنظیمات|AI|عیب‌یابی|نقشهٔ دنیا|استودیو پلاگین|شبکهٔ سرورها",
   ).split("|");
 const icons =
-  "layout-dashboard server timer folder-code terminal users earth flask-conical database bell settings".split(
+  "layout-dashboard server timer folder-code terminal users earth flask-conical database bell settings book-open activity earth blocks layers".split(
     " ",
   );
 const ico = (i) =>
@@ -169,11 +169,11 @@ function shell() {
   document.documentElement.lang = fa ? "fa" : "en";
   document.documentElement.dir = fa ? "rtl" : "ltr";
   document.body.classList.toggle("light", localStorage.theme === "light");
-  $("nav").innerHTML = names()
+  $("nav").innerHTML = [0, 12, 1, 2, 13, 6, 5, 15, 4, 3, 14, 11, 7, 8, 9, 10]
     .map(
-      (x, i) =>
+      (i) =>
         (i === 3 || i === 8 ? "<hr>" : "") +
-        btn("page", x, icons[i], page === i ? "active" : "", i),
+        btn("page", names()[i], icons[i], page === i ? "active" : "", i),
     )
     .join("");
   $("footer").innerHTML = ico("monitor") + " PocketMonitor · α 0.2.0 · 1";
@@ -187,6 +187,7 @@ function shell() {
     "</select>" +
     btn("add", "", "plus") +
     fill +
+    btn("xmini", "Mini", "monitor", "flat") +
     btn("all", t("All servers", "همهٔ سرورها"), "layers", "flat") +
     btn("lang", fa ? "English" : "فارسی", "languages", "flat") +
     btn("theme", "", localStorage.theme === "light" ? "moon" : "sun", "flat");
@@ -651,7 +652,7 @@ function render() {
           btn("page", names()[10], "settings", "", 10),
       ),
     );
-  if (s?.result.length && [2, 6, 7].includes(page))
+  if (s?.result.length && [2, 5, 6, 7].includes(page))
     content +=
       "<p>" +
       esc(s.result[0]) +
@@ -792,7 +793,26 @@ function render() {
       ),
     );
   if (page === 10) content += settings();
+  if (page === 5 && current.p.admin) content += playerView();
+  if (page === 8 && current.p.admin)
+    content += box(
+      row(
+        "<b>ZIP</b> " +
+          esc(current.p.zip || "—") +
+          fill +
+          btn("xzip", t("Destination", "مسیر خروجی"), "folder") +
+          btn("xzip", t("Disable", "غیرفعال"), "", "", "clear"),
+      ),
+    );
+  if (page === 11) content += aiPanel();
+  if (page === 12) content += diagnostic();
+  if (page === 13) content += atlasView();
+  if (page === 14) content += studioView();
+  if (page === 15) content += fleet();
   mount.innerHTML = content;
+  if (page === 0) layout();
+  if (page === 11) bindChat();
+  if (page === 13) drawAtlas();
   if (!page) graph().catch((e) => toast(e.message));
   if (page === 3)
     tree()
@@ -896,13 +916,50 @@ function edit() {
     autoCloseBrackets: true,
     readOnly: !current.p.admin,
     direction: "ltr",
-    extraKeys: { "Ctrl-S": () => act("save").catch((e) => toast(e.message)) },
+    extraKeys: {
+      "Ctrl-Space": (cm) =>
+        cm.showHint({
+          hint: (cm) => {
+            const result = CodeMirror.hint.anyword(cm);
+            const word = cm.getRange(result.from, result.to);
+            result.list = [
+              ...new Set([
+                ...result.list,
+                ...[
+                  "function",
+                  "namespace",
+                  "private",
+                  "public",
+                  "protected",
+                  "PluginBase",
+                  "getServer",
+                  "getScheduler",
+                  "getLogger",
+                  "onEnable",
+                  "onDisable",
+                  "getPlayerExact",
+                  "getOnlinePlayers",
+                  "getWorldManager",
+                  "getInventory",
+                  "getPosition",
+                ].filter((x) => x.startsWith(word)),
+              ]),
+            ];
+            return result;
+          },
+        }),
+      "Ctrl-S": () => act("save").catch((e) => toast(e.message)),
+    },
   });
   editor.on("change", () => {
     file.draft = editor.getValue(file.text.includes("\r\n") ? "\r\n" : "\n");
     $("#dirty").textContent = "●";
   });
   $("#actions").innerHTML =
+    (ext === "php" ? btn("xlint", "PHP ✓") : "") +
+    (["yaml", "yml", "properties", "json"].includes(ext) && current.p.admin
+      ? btn("xfields", t("Fields", "فیلدها"))
+      : "") +
     '<span id="dirty">' +
     (file.draft != null ? "●" : "") +
     "</span>" +
@@ -952,10 +1009,11 @@ async function refresh(force = false) {
   if (page === 2 && ($("#profFilter")?.value || $("#order")?.value !== "3"))
     return;
   if (page === 4) logs();
-  else if (![3, 10].includes(page) && !$("details[open]")) render();
+  else if (![3, 10, 11, 14, 15].includes(page) && !$("details[open]")) render();
 }
 async function act(a, v) {
   const txt = () => $("#entry").value;
+  if (a?.startsWith("x")) return extraAction(a, v);
   if (a === "close") return $("dialog").close();
   if (a === "add") return setup();
   if (a === "pick") {
@@ -976,6 +1034,9 @@ async function act(a, v) {
     $("dialog").close();
   } else if (a === "page") {
     page = +v;
+    $("main").classList.remove("enter");
+    void $("main").offsetWidth;
+    $("main").classList.add("enter");
     paused = false;
     $("main").scrollTop = 0;
     $("dialog").close();
@@ -1294,7 +1355,7 @@ document.onkeydown = (e) => {
     e.preventDefault();
     modal(
       names()
-        .map((x, i) => btn("page", x, icons[i], "", i))
+        .map((x, i) => btn("page", names()[i], icons[i], "", i))
         .join(" "),
     );
   }
