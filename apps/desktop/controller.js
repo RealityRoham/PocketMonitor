@@ -387,6 +387,7 @@ class Controller {
       "preview",
       "restore",
       "profile",
+      "manage",
       "finish",
       "bench",
       "abort",
@@ -491,7 +492,7 @@ class Controller {
       return fs.existsSync(p);
     }
     if (
-      ["profile", "finish", "bench", "abort", "load", "unload"].includes(op)
+      ["profile", "finish", "bench", "abort", "load", "unload", "manage"].includes(op)
     ) {
       assert(
         this.state?.control && !this.action,

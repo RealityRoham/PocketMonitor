@@ -8,7 +8,8 @@ use pocketmine\scheduler\ClosureTask;
 use pocketmine\timings\TimingsHandler;
 use pocketmine\timings\TimingsRecord;
 
-final class Agent extends PluginBase{
+final class Agent extends PluginBase implements \pocketmine\event\Listener{
+    use Operations;
     private string $dir;
     private string $key;
     private string $instance;
@@ -35,6 +36,7 @@ final class Agent extends PluginBase{
         if(!preg_match('/^[a-f0-9]{64}$/D', $this->key)){
             throw new \RuntimeException('Invalid pairing key');
         }
+        $this->getServer()->getPluginManager()->registerEvents($this,$this);
         $this->getScheduler()->scheduleRepeatingTask(new ClosureTask(function() : void{
             try{
                 $this->poll();
@@ -125,6 +127,7 @@ final class Agent extends PluginBase{
             'control'=>is_file($this->dir.'allow-control'), 'profiling'=>$this->profileEnd,
             'records'=>$this->records,'bench'=>$this->benchEnd,'samples'=>$this->samples,'result'=>$this->result
         ];
+        if($state["control"]) $state += $this->extras();
         $body = json_encode($state, JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR);
         if(strlen($body) > 512000) throw new \OverflowException();
         $this->write('snapshot.json', json_encode(['body'=>$body,'mac'=>hash_hmac('sha256','snapshot:'.$body,$this->key)], JSON_THROW_ON_ERROR));
@@ -153,7 +156,9 @@ final class Agent extends PluginBase{
         $ok = false;
         $wm = $this->getServer()->getWorldManager();
         $name = $q['world'] ?? '';
-        if($cmd === 'profile' && !TimingsHandler::isEnabled()){
+        if($cmd === 'manage' && is_array($name)){
+            try{ $ok=$this->operate($name); }catch(\Throwable){ $ok=false; }
+        }elseif($cmd === 'profile' && !TimingsHandler::isEnabled()){
             TimingsHandler::setEnabled();
             $this->profileEnd = time()+30;
             $this->records = [];
