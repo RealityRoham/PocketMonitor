@@ -429,6 +429,7 @@ class Controller {
         const w = (this.worker = new Worker(path.join(__dirname, "worker.js"), {
           workerData: {
             root: this.root,
+            zip: this.p.zip,
             data: this.data,
             id: args.id,
             scope: args.scope,
