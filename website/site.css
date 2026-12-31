@@ -85,7 +85,7 @@ nav {
 }
 .hero {
   background:
-    linear-gradient(90deg, #070b19bb, transparent 60%),
+    linear-gradient(90deg, #070b19e6, #070b19cc 36%, transparent 64%),
     url(assets/observatory.webp) center 52% / cover;
   border-block: 1px solid var(--edge);
 }

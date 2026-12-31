@@ -6,3 +6,4 @@ Original PocketMonitor code is MIT. Distributed dependencies retain their own li
 * Lucide SVGs (ISC and MIT), Vazirmatn and Space Grotesk (OFL). License texts in apps/desktop/assets. Website includes Silkscreen (OFL). Website license texts in website/assets.
 * Build tools include NSIS, pe-library and resedit. See scripts/package-lock.json. PMMP and PHP are separately obtained runtimes.
 * Original pixel landscape generated for PocketMonitor. This independent project is unaffiliated with Mojang, Microsoft and the PocketMine project.
+* php-parser (BSD-3-Clause), yauzl, yazl, pend and buffer-crc32 (MIT). Package licenses are distributed with their modules.
