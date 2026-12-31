@@ -1,3 +1,11 @@
+# Acceptance report · 0.2.0-alpha.2
+
+2026-12-31 · [Reproduction and upgrade instructions](PMMP5.md)
+
+- [96 of 96 upstream 5.x tags passed](evidence/pmmp5.jsonl) using the same locally built Agent, Linux x64 and PHP 8.2.30 ZTS. Each test included server startup, an authenticated sample using the desktop bridge, tick and network counters, control activation, an announcement, terrain sampling, profiler start/finish and a clean exit. 48 runs used the legacy folder and 48 used the modern folder.
+- [Both endpoint versions](evidence/pmmp5-seed.jsonl) also finished a 256-chunk asynchronous preview. A short polling budget was exceeded during an earlier concurrent repeat. The final harness allows up to 120 seconds for this additional check.
+- [18 desktop tests passed](evidence/pmmp5-desktop.txt), including permission markers, ambiguous layouts and consistency of challenge paths. No connected Bedrock clients were used. This does not certify third-party plugins or future major releases.
+
 # Acceptance report · 0.2.0-alpha.1
 
 2026-12-31 · [Operator guide](WORKBENCH.md) · [Initial Windows CI run](https://github.com/RealityRoham/PocketMonitor/actions/runs/52944780743)
