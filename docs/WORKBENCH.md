@@ -28,6 +28,10 @@
 
 در نقشهٔ دنیا، اسکرول زوم می‌کند و کشیدن تصویر موقعیت دوربین را تغییر می‌دهد. سید از سرور خوانده می‌شود. نارنجی تراکم لحظه‌ای بازیکن و جای خالی ناحیهٔ بررسی‌نشده است. با حرکت بازیکن‌ها و بارگذاری چانک‌ها، سطح قابل نمایش تغییر می‌کند.
 
+گزینهٔ ساخت از سید محدودهٔ ۲۵۶ در ۲۵۶ بلاک اطراف اسپاون را با مولد استاندارد در حافظه بازسازی می‌کند. این نما تقریبی است و تغییرات بازیکنان و مولدهای سفارشی را ندارد. برای دیدن تراکم بازیکنان به نمای زنده برگردید.
+
+![پیش‌نمایش زمین از روی سید](../website/assets/seed.webp)
+
 ![نقشهٔ فارسی](../website/assets/faAtlas.webp)
 
 ## ویرایش و بکاپ
@@ -52,7 +56,7 @@ Install both artifacts from the same release. Stop the test server, replace the 
 - **Backups** writes a separate ZIP alongside the internal snapshot when an external folder is selected. Keep the ZIP private. Restore from the internal snapshot or extract a ZIP into an empty test directory with the server stopped.
 - **Overview** supports swapping cards by dragging and resizing by double-click. Mini follows the selected server at launch. Close it and reopen on another profile to switch.
 - **Diagnostics** subtracts up to 50 points for low TPS, 20 for tick load at least 90%, 10 for ping p95 above 200 ms and 20 for a rising RSS signal. Missing signals receive no penalty. Three consecutive rising window averages must span at least two minutes, with a total increase above 16 MiB and 15%. Confirm suspected leaks under repeatable load. The highest timer can come from an earlier profile.
-- **World atlas** reads the actual default world seed and up to 1,024 cached loaded chunks. Each chunk has 16 elevation samples. The view is an isometric projection. Scroll to zoom and drag to pan. Warm colors indicate current players per chunk. Unsurveyed areas are blank. It does not generate unseen terrain from an arbitrary seed.
+- **World atlas** reads the actual default world seed and up to 1,024 cached loaded chunks. Each chunk has 16 elevation samples. The view is an isometric projection. Scroll to zoom and drag to pan. Warm colors indicate current players per chunk. Unsurveyed areas are blank. Generate seed preview runs the PMMP Normal generator for a separate 256 × 256 block area around spawn, once per minute at most. It ignores custom terrain, later decoration and player changes. Switch back to Live for the density overlay.
 - **Players** shows ping, position, health, food, session duration, chat and up to 150 recent events. Select an online name and inspect the inventory before replacing a main inventory slot from 0 to 35. Enter air to clear. Inventory edits replace the complete item. Ban and pardon use the server name list. Mutes and events are held in memory. Confirm each operation and check the returned status.
 - **Plugin Studio** generates a folder under plugins. Build a fresh PHAR from plugin.yml, src and optional resources. Check contents for secrets first. Keep only one copy active with DevTools. In the editor use Ctrl+Space for word and common API suggestions, PHP for a parser check and Fields for typed draft editing. Review diffs after YAML serialization. No language server is bundled.
 - **Resource packs** checks the root manifest, header and module UUIDs of up to 128 local ZIP or MCPACK files. Stop the server to toggle entries in resource_stack. Test textures in a Bedrock client.

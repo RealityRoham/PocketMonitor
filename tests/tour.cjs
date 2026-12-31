@@ -64,6 +64,13 @@ app.on("browser-window-created", (event, win) => {
       await run("act('lang')");
       await wait(500);
       await shot("faAtlas");
+      if (await run("!!s.atlas.preview")) {
+        await run("act('xpreview')");
+        await wait(400);
+        assert(await run("selectedMap().tiles.length===256"));
+        await shot("seed");
+        console.log("PASS seed preview");
+      }
       status = 0;
     } catch (e) {
       console.error(e);
