@@ -458,3 +458,75 @@ summary {
     transition: none !important;
   }
 }
+textarea,
+.setting {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  font: inherit;
+}
+textarea {
+  width: 100%;
+  min-height: 110px;
+  resize: vertical;
+}
+.thread {
+  max-height: 38vh;
+  min-height: 120px;
+  overflow: auto;
+  margin-block: 15px;
+}
+.bubble {
+  padding: 10px 16px;
+  border-inline-start: 3px solid var(--blue);
+  background: var(--nav);
+  margin: 8px 0;
+}
+.bubble.user {
+  border-color: var(--green);
+}
+.bubble p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#atlas {
+  width: 100%;
+  background: radial-gradient(ellipse, #163646, #060f1b);
+  border-radius: 14px;
+  cursor: grab;
+  touch-action: none;
+}
+.metric[draggable] {
+  cursor: grab;
+}
+nav button {
+  transition:
+    background 0.18s ease,
+    transform 0.18s ease;
+}
+nav button:hover {
+  transform: translateY(-1px);
+}
+article {
+  background: radial-gradient(ellipse at 82% 0%, #3996ff0b, transparent 58%);
+}
+.box {
+  overflow: auto;
+}
+main.enter article {
+  animation: appear 0.24s ease-out;
+}
+@keyframes appear {
+  from {
+    opacity: 0.5;
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

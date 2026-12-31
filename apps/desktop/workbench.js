@@ -247,3 +247,144 @@ function fleet() {
     )
   );
 }
+function playerView() {
+  if (!s?.control || !s.roster) return "";
+  const recent = s.feed.slice().reverse();
+  return (
+    box(
+      "<h2>" +
+        t("Player desk", "مدیریت بازیکنان") +
+        "</h2>" +
+        table(
+          ["Player", "World", "X", "Y", "Z", "HP", "Food", "Seconds", "Muted"],
+          s.roster,
+        ) +
+        row(
+          '<input id="who" placeholder="Player" list="people"><datalist id="people">' +
+            s.players
+              .map((p) => '<option value="' + esc(p[0]) + '"></option>')
+              .join("") +
+            '</datalist><input class="fill" id="reason" placeholder="' +
+            t("Message or reason", "پیام یا دلیل") +
+            '">',
+        ) +
+        row(
+          ["inspect", "kick", "ban", "pardon", "mute", "unmute", "announce"]
+            .map((k, i) =>
+              btn(
+                "xplayer",
+                t(
+                  k,
+                  [
+                    "بررسی",
+                    "اخراج",
+                    "مسدود",
+                    "رفع بن",
+                    "سکوت",
+                    "رفع سکوت",
+                    "اعلام",
+                  ][i],
+                ),
+                "",
+                "",
+                k,
+              ),
+            )
+            .join(""),
+        ) +
+        "<h2>" +
+        t("Inventory", "اینونتوری") +
+        " · " +
+        esc(s.inspected) +
+        "</h2>" +
+        table(["Slot", "Item", "Count"], s.slots) +
+        row(
+          '<input id="slot" type="number" min="0" max="35" placeholder="0–35"><input id="itemName" placeholder="stone / air"><input id="amount" type="number" min="1" max="64" value="1">' +
+            btn("xplayer", t("Replace slot", "جایگزینی خانه"), "", "", "slot"),
+        ),
+    ) +
+    box(
+      "<h2>" +
+        t("Session history", "تاریخچه نشست") +
+        "</h2>" +
+        stats(
+          Object.fromEntries(
+            ["join", "quit", "death", "chat"].map((k) => [
+              k,
+              recent.filter((r) => r[1] === k).length,
+            ]),
+          ),
+        ) +
+        table(
+          ["Time", "Event", "Player", "Detail"],
+          recent.map((r) => [date(r[0] * 1000), ...r.slice(1)]),
+        ),
+    )
+  );
+}
+function layout() {
+  const grid = $(".grid");
+  if (!grid) return;
+  const cards = [...grid.children],
+    prefs = JSON.parse(localStorage["layout" + id] || "{}");
+  const order = prefs.order || [0, 1, 2, 3];
+  for (const k of order) {
+    const card = cards[k];
+    grid.append(card);
+    card.style.gridColumn = "span " + (prefs[k] || 1);
+    card.draggable = true;
+    card.ondragstart = (e) => e.dataTransfer.setData("text/plain", "card:" + k);
+    card.ondragover = (e) => e.preventDefault();
+    card.ondrop = (e) => {
+      e.preventDefault();
+      const m = /^card:([0-3])$/.exec(e.dataTransfer.getData("text/plain"));
+      if (!m) return;
+      const j = order.indexOf(+m[1]);
+      order[j] = k;
+      order[order.indexOf(k) === j ? order.lastIndexOf(k) : order.indexOf(k)] =
+        +m[1];
+      prefs.order = order;
+      localStorage["layout" + id] = JSON.stringify(prefs);
+      render();
+    };
+    card.ondblclick = () => {
+      prefs[k] = prefs[k] === 2 ? 1 : 2;
+      localStorage["layout" + id] = JSON.stringify(prefs);
+      render();
+    };
+  }
+}
+async function extraAction(a, v) {
+  if (["xfile", "xsend", "xclear"].includes(a)) return aiAction(a);
+  if (a === "xjump") {
+    if (!discard()) return;
+    id = v;
+    tabs = [];
+    tab = null;
+    folder = "";
+    page = 0;
+    history = [];
+    return refresh(true);
+  }
+  if (a === "xmini") return call("mini");
+  if (a === "xzip") {
+    await call("zipDir", { clear: v === "clear" });
+    return refresh(true);
+  }
+  if (a === "xplayer") {
+    const world = {
+      name: $("#who").value,
+      op: v,
+      text: v === "slot" ? $("#itemName").value : $("#reason").value,
+    };
+    if (v === "slot") {
+      if (!$("#slot").value) throw Error("Choose slot");
+      world.slot = +$("#slot").value;
+      world.count = +$("#amount").value;
+    }
+    await call("manage", { world });
+    toast(t("Queued", "در صف"));
+    return;
+  }
+  return studioAction(a, v);
+}
