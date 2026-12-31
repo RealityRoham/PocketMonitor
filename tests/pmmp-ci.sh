@@ -18,3 +18,6 @@ node tests/overhead.js "$work/bin/php7/bin/php" "$work/PocketMine-MP.phar" build
 curl --fail --retry 2 -L https://github.com/pmmp/PocketMine-MP/releases/download/5.40.0/PocketMine-MP.phar -o "$work/older.phar"
 echo "6f0558b08742483d3c8c529e8e88adddbbbd3f98389d80a6f009e5bc4f889f55  $work/older.phar" | sha256sum -c
 node tests/overhead.js "$work/bin/php7/bin/php" "$work/older.phar" build/PocketMonitorAgent.phar 10
+# Guard the lowest accepted API and the middle of the series on every build.
+PM_PHP="$work/bin/php7/bin/php" PM_CHECK_SEED=1 PM_LEGACY=1 bash tests/pmmp-matrix.sh 5.0.0
+PM_PHP="$work/bin/php7/bin/php" PM_LEGACY=0 bash tests/pmmp-matrix.sh 5.20.0
