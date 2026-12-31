@@ -96,7 +96,7 @@ q("#zoom").onclick = () => {
 q("#close").onclick = () => q("dialog").close();
 render();
 const repo = "RealityRoham/PocketMonitor",
-  tag = "v0.2.0-alpha.1";
+  tag = "v0.2.0-alpha.2";
 fetch("https://api.github.com/repos/" + repo + "/releases/tags/" + tag, {
   credentials: "omit",
   referrerPolicy: "no-referrer",
