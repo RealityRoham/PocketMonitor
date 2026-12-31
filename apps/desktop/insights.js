@@ -166,7 +166,7 @@ function drawAtlas() {
     y: 0,
     k: Math.min(
       16,
-      190 /
+      94 /
         Math.max(
           1,
           Math.max(...xs) - Math.min(...xs),

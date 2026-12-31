@@ -504,6 +504,7 @@ function listing() {
 }
 function settings() {
   const p = current.p;
+
   return (
     box(
       "<h2>" +
@@ -603,6 +604,7 @@ function render() {
     return;
   }
   const p = current.p;
+
   let content =
     '<div class="title"><div><h1>' +
     names()[page] +
@@ -809,8 +811,21 @@ function render() {
   if (page === 13) content += atlasView();
   if (page === 14) content += studioView();
   if (page === 15) content += fleet();
+  const remembered =
+    page === 5
+      ? Array.from(mount.querySelectorAll("input")).map((e) => [e.id, e.value])
+      : [];
   mount.innerHTML = content;
+  for (const [key, val] of remembered)
+    if (key && document.getElementById(key))
+      document.getElementById(key).value = val;
   if (page === 0) layout();
+  if (!page) {
+    $(".grid").title = t(
+      "Drag to swap · Double-click to resize",
+      "برای جابه‌جایی بکشید و برای تغییر اندازه دوبار کلیک کنید",
+    );
+  }
   if (page === 11) bindChat();
   if (page === 13) drawAtlas();
   if (!page) graph().catch((e) => toast(e.message));

@@ -75,6 +75,12 @@ function bindChat() {
     draft: "draft",
   }))
     $("#" + selector).oninput = (e) => (c[key] = e.target.value);
+  $("#endpoint").oninput = (e) => {
+    c.endpoint = e.target.value;
+    c.messages = [];
+    $("#secret").value = c.token = "";
+    $(".thread").replaceChildren();
+  };
   $("#provider").onchange = (e) => {
     c.provider = e.target.value;
     c.endpoint =
