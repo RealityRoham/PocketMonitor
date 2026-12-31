@@ -175,6 +175,11 @@ class Controller {
             (s[k] - this.state[k]) / (s.time - this.state.time),
           );
       }
+      if (!s || this.state?.instance !== s.instance) this.trend = [];
+      if (s) {
+        (this.trend ??= []).push([Date.now(), s.rxRate, s.txRate, proc.memory]);
+        if (this.trend.length > 150) this.trend.shift();
+      }
       this.state = s;
       this.proc = proc;
       this.host = this.p.remote ? {} : host.call(this, this.root);
@@ -268,6 +273,7 @@ class Controller {
     const b = path.join(this.data, "backups");
     return {
       p: this.p,
+      trend: this.trend,
       s: this.state,
       host: this.host || {},
       proc: this.proc || {},
@@ -493,7 +499,15 @@ class Controller {
       return fs.existsSync(p);
     }
     if (
-      ["profile", "finish", "bench", "abort", "load", "unload", "manage"].includes(op)
+      [
+        "profile",
+        "finish",
+        "bench",
+        "abort",
+        "load",
+        "unload",
+        "manage",
+      ].includes(op)
     ) {
       assert(
         this.state?.control && !this.action,
